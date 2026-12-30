@@ -282,11 +282,25 @@ option { background: var(--bg-cell); }
 }
 
 /* Profile, account dialogs and feedback */
+.header-profile-container { --profile-width: min(320px, 100vw - 2 * var(--gutter)); }
+@media (min-width: 58rem) and (hover: hover) {
+    /* Cover diagonal paths to the gear, including the gap above the scrollable dialog.
+       Keep the profile button and actual navigation links above this transparent area. */
+    .header-profile-btn, .nav-item { position: relative; }
+    .header-profile-container:has(> .profile-popover[open]:not(:modal))::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: max(var(--gutter), env(safe-area-inset-left));
+        top: var(--space-2);
+        width: var(--profile-width);
+        height: calc(100% + var(--radius-lg));
+    }
+}
 .profile-popover {
     position: absolute;
     top: calc(100% + 8px);
     inset-inline-start: max(var(--gutter), env(safe-area-inset-left));
-    width: min(320px, calc(100vw - 2 * var(--gutter)));
+    width: var(--profile-width);
     max-height: calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow: auto;
     text-align: center;

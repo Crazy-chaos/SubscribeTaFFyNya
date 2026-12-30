@@ -47,14 +47,16 @@
                 button.setAttribute('aria-pressed', button.dataset.appearance === (saved || 'auto'));
             });
         }
+        root.classList.toggle('reading', Boolean(new URLSearchParams(location.search).get('post')));
         applyTheme();
         systemTheme.addEventListener('change', applyTheme);
         window.addEventListener('storage', event => {
             if (event.key === appearanceKey || event.key === null) applyTheme();
         });
     </script>
-    <link rel="stylesheet" href="/assets/apple.css">
-    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
+    <link rel="stylesheet" href="blog.css?v=4">
+    <link rel="stylesheet" href="article.css?v=4">
 </head>
 <body>
 
@@ -218,13 +220,23 @@
                 <h1>博客</h1>
                 <p>笔记、教程、更新记录和一点点粉色废话。</p>
             </div>
+            <button class="reader-only" type="button" id="backButton">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                返回列表
+            </button>
             <div class="blog-actions">
+                <button class="reader-only" type="button" id="readerSearch" aria-expanded="false"
+                        aria-controls="blogBrowse" aria-label="搜索和筛选博客" title="搜索和筛选博客">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+                    </svg><span>搜索</span>
+                </button>
                 <a class="rss-subscribe-btn" href="https://mail.crazychaos.top/api/blog/rss" target="_blank"
                     rel="noopener" aria-label="订阅 RSS（新窗口打开）" title="订阅 RSS">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
                         <circle cx="5" cy="19" r="1.5" fill="currentColor"/>
-                    </svg>RSS
+                    </svg><span>RSS</span>
                 </a>
             </div>
         </header>
@@ -232,7 +244,7 @@
             <button class="btn btn-primary" id="publishBlogBtn" type="button">发布博客</button>
             <button class="btn" id="manageBlogBtn" type="button">管理博客</button>
         </div>
-        <div class="browse">
+        <div class="browse" id="blogBrowse">
             <form role="search" id="blogSearch">
                 <input id="searchInput" type="search" aria-label="搜索标题、摘要、分类或标签"
                     placeholder="搜索标题、摘要、分类或标签" enterkeyhint="search" autocomplete="off">
@@ -260,32 +272,61 @@
             <p id="listError" role="alert" hidden></p>
             <button class="btn" type="button" id="loadMoreButton" hidden>加载更多</button>
         </section>
-        <article class="panel detail" id="detailPanel" hidden aria-labelledby="detailTitle">
-            <button class="btn" type="button" id="backButton">返回列表</button>
-            <h2 id="detailTitle" tabindex="-1"></h2>
-            <div class="detail-meta" id="detailMeta"></div>
-            <div class="detail-body" id="detailBody"></div>
-            <!-- 联动工具推荐 -->
-            <div class="related-section" id="relatedToolsSection" hidden>
-                <h3>相关小工具与资源：</h3>
-                <div class="related-tools-grid" id="relatedToolsGrid">
-                    <!-- 联动推荐工具 -->
+        <article class="detail" id="detailPanel" hidden aria-labelledby="detailTitle">
+            <header class="article-header" id="articleHeader" hidden>
+                <div>
+                    <div class="detail-meta" id="detailMeta"></div>
+                    <h1 id="detailTitle" tabindex="-1"></h1>
+                    <p id="detailSubtitle" hidden></p>
+                    <p id="detailAuthor"></p>
+                    <div class="article-actions">
+                        <span>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                            </svg><span id="detailViews"></span>
+                        </span>
+                        <button type="button" id="jumpToComments">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 11.5a9 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.5-5A9 8.5 0 1 1 21 11.5Z"/>
+                            </svg><span id="detailCount"></span>
+                        </button>
+                        <button type="button" id="shareBtn" title="复制文章链接">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 11v8q0 2 2 2h12q2 0 2-2v-8M8 6l4-4 4 4m-4-4v13"/>
+                            </svg>分享
+                        </button>
+                    </div>
+                </div>
+                <img id="detailCover" alt="" hidden>
+            </header>
+            <div id="articleStatus" role="status"></div>
+            <div class="article-layout">
+                <nav class="article-toc" aria-label="文章目录" hidden>
+                    <details id="articleOutline">
+                        <summary>文章目录<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <div id="outlineItems"></div>
+                    </details>
+                </nav>
+                <div class="article-column">
+                    <div class="detail-body" id="detailBody"></div>
+                    <section class="related-section" id="relatedToolsSection" hidden>
+                        <h2>相关工具</h2>
+                        <div class="related-tools-grid" id="relatedToolsGrid"></div>
+                    </section>
+                    <section class="comments-panel" id="commentsPanel" aria-labelledby="commentsTitle" hidden>
+                        <h2 id="commentsTitle" tabindex="-1">评论 <span id="commentsCount"></span></h2>
+                        <div class="comment-list" id="commentList"></div>
+                        <button type="button" class="btn" id="commentLoginTip">登录后发表评论</button>
+                        <form class="comment-form" id="commentForm" hidden>
+                            <textarea id="commentContent" aria-label="评论内容" maxlength="1000" placeholder="写下你的评论"></textarea>
+                            <div class="comment-actions">
+                                <span id="commentMsg" role="status"></span>
+                                <button class="btn btn-primary" type="submit">发表</button>
+                            </div>
+                        </form>
+                    </section>
                 </div>
             </div>
-            <section class="comments-panel" id="commentsPanel">
-                <h3>评论</h3>
-                <div class="comment-list" id="commentList">
-                    <div class="state">正在读取评论...</div>
-                </div>
-                <div class="comment-login-tip" id="commentLoginTip">登录后发表评论</div>
-                <form class="comment-form" id="commentForm" hidden>
-                    <textarea id="commentContent" aria-label="评论内容" maxlength="1000" placeholder="写下你的评论"></textarea>
-                    <div class="comment-actions">
-                        <span id="commentMsg" role="status"></span>
-                        <button class="btn btn-primary" type="submit">发表</button>
-                    </div>
-                </form>
-            </section>
         </article>
     </main>
 
@@ -411,6 +452,7 @@
 
     <div class="toast-container" id="toastContainer" role="status"></div>
 
+    <script src="/assets/profile-popover.js"></script>
     <script>
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const sidebar = document.getElementById('sidebar');
@@ -576,10 +618,12 @@
         }
 
         function renderUser(user) {
+            const sessionChanged = Boolean(currentUser) !== Boolean(user);
             currentUser = user;
             document.getElementById('blogAdminControls').hidden = !hasBlogPermission(user);
             document.getElementById('commentLoginTip').hidden = Boolean(user);
             document.getElementById('commentForm').hidden = !user;
+            if (sessionChanged) document.dispatchEvent(new Event('blogsessionchange'));
 
             const isAdmin = user && (user.type === 0 || (Array.isArray(user.permKeys) && (user.permKeys.includes('*') || user.permKeys.includes('tools:manage') || user.permKeys.includes('blog:manage'))));
             const editTrigger = document.getElementById('profileEditTrigger');
@@ -858,10 +902,7 @@
                 }
             }
 
-            // 获取节点元素
-            const container = document.getElementById('profileContainer');
-            const popover = document.getElementById('profilePopover');
-            const profileBtn = document.getElementById('headerProfileBtn');
+            const closeProfileForEdit = bindProfilePopover(desktop, setMenu);
             const editTrigger = document.getElementById('profileEditTrigger');
 
             const editModal = document.getElementById('profileEditModal');
@@ -870,61 +911,8 @@
             const closeEditBtn = document.getElementById('closeProfileEditBtn');
             const editLinksContainer = document.getElementById('editLinksContainer');
 
-            const closePreview = document.getElementById('closePreview');
-            let hoverTimeout;
-            function showPopover() {
-                clearTimeout(hoverTimeout);
-                if (popover.matches(':modal')) return;
-                setMenu(false);
-                popover.open = true;
-                profileBtn.setAttribute('aria-expanded', 'true');
-            }
-            function hidePopover() {
-                clearTimeout(hoverTimeout);
-                if (popover.matches(':modal')) return;
-                popover.open = false;
-                profileBtn.setAttribute('aria-expanded', 'false');
-            }
-            container.addEventListener('mouseenter', () => {
-                if (matchMedia('(hover: hover)').matches && desktop.matches) {
-                    hoverTimeout = setTimeout(showPopover, 180);
-                }
-            });
-            container.addEventListener('mouseleave', () => {
-                clearTimeout(hoverTimeout);
-                if (!popover.contains(document.activeElement)) hoverTimeout = setTimeout(hidePopover, 220);
-            });
-            profileBtn.addEventListener('click', () => {
-                if (!desktop.matches) {
-                    hidePopover();
-                    popover.showModal();
-                } else if (popover.open) hidePopover();
-                else showPopover();
-            });
-            document.addEventListener('click', event => {
-                if (!container.contains(event.target)) hidePopover();
-            });
-            document.addEventListener('focusin', event => {
-                if (!container.contains(event.target)) hidePopover();
-            });
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && popover.open && !popover.matches(':modal')) {
-                    hidePopover();
-                    profileBtn.focus();
-                }
-            });
-            closePreview.addEventListener('click', () => popover.close());
-            popover.addEventListener('click', event => {
-                if (event.target === popover && popover.matches(':modal')) popover.close();
-            });
-
             editTrigger.addEventListener('click', () => {
-                if (popover.matches(':modal')) popover.close();
-                else {
-                    hidePopover();
-                    profileBtn.focus();
-                }
-
+                closeProfileForEdit();
                 const data = currentProfileData;
                 document.getElementById('editProfileName').value = data.name || '';
                 document.getElementById('editProfileBio').value = data.bio || '';
@@ -1009,7 +997,7 @@
             });
     </script>
     <script src="list.js?v=286018a5"></script>
-    <script src="article.js" defer></script>
+    <script src="article.js?v=4" defer></script>
     <script src="manager.js" defer></script>
 </body>
 </html>

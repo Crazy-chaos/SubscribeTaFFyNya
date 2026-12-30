@@ -41,7 +41,7 @@
             if (event.key === appearanceKey || event.key === null) applyTheme();
         });
     </script>
-    <link rel="stylesheet" href="/assets/apple.css">
+    <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
     <style>
         /* Only the template preview uses this illustration and compact layout. */
         .preview { max-width: 656px; padding-top: clamp(32px, 7vh, 80px); }
@@ -285,6 +285,7 @@
     <!-- Toast 容器 -->
     <div class="toast-container" id="toastContainer" role="status"></div>
 
+    <script src="/assets/profile-popover.js"></script>
     <script>
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const sidebar = document.getElementById('sidebar');
@@ -708,10 +709,7 @@
                 }
             }
 
-            // 获取节点元素
-            const container = document.getElementById('profileContainer');
-            const popover = document.getElementById('profilePopover');
-            const profileBtn = document.getElementById('headerProfileBtn');
+            const closeProfileForEdit = bindProfilePopover(desktop, setMenu);
             const editTrigger = document.getElementById('profileEditTrigger');
 
             const editModal = document.getElementById('profileEditModal');
@@ -720,64 +718,8 @@
             const closeEditBtn = document.getElementById('closeProfileEditBtn');
             const editLinksContainer = document.getElementById('editLinksContainer');
 
-            // Hover previews are nonmodal. The preview row opens the same content as a dialog.
-            const previewProfile = document.getElementById('previewProfile');
-            const closePreview = document.getElementById('closePreview');
-            let hoverTimeout;
-            function showPopover() {
-                clearTimeout(hoverTimeout);
-                if (popover.matches(':modal')) return;
-                setMenu(false);
-                popover.open = true;
-                profileBtn.setAttribute('aria-expanded', 'true');
-            }
-            function hidePopover() {
-                clearTimeout(hoverTimeout);
-                if (popover.matches(':modal')) return;
-                popover.open = false;
-                profileBtn.setAttribute('aria-expanded', 'false');
-            }
-            container.addEventListener('mouseenter', () => {
-                if (matchMedia('(hover: hover)').matches && desktop.matches) {
-                    hoverTimeout = setTimeout(showPopover, 180);
-                }
-            });
-            container.addEventListener('mouseleave', () => {
-                clearTimeout(hoverTimeout);
-                if (!popover.contains(document.activeElement)) hoverTimeout = setTimeout(hidePopover, 220);
-            });
-            profileBtn.addEventListener('click', () => {
-                if (popover.open) hidePopover();
-                else showPopover();
-            });
-            document.addEventListener('click', event => {
-                if (!container.contains(event.target)) hidePopover();
-            });
-            document.addEventListener('focusin', event => {
-                if (!container.contains(event.target)) hidePopover();
-            });
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && popover.open && !popover.matches(':modal')) {
-                    hidePopover();
-                    profileBtn.focus();
-                }
-            });
-            previewProfile.addEventListener('click', () => {
-                hidePopover();
-                popover.showModal();
-            });
-            closePreview.addEventListener('click', () => popover.close());
-            popover.addEventListener('click', event => {
-                if (event.target === popover && popover.matches(':modal')) popover.close();
-            });
-
             editTrigger.addEventListener('click', () => {
-                if (popover.matches(':modal')) popover.close();
-                else {
-                    hidePopover();
-                    profileBtn.focus();
-                }
-
+                closeProfileForEdit();
                 const data = currentProfileData;
                 document.getElementById('editProfileName').value = data.name || '';
                 document.getElementById('editProfileBio').value = data.bio || '';
