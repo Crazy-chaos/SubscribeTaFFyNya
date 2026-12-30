@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#f2f2f7">
     <meta name="description" content="CrazyChaos 的个人博客，分享游戏作品、软件工具、教程和更新记录。">
-    <meta property="og:title" content="博客">
-    <meta property="og:description" content="笔记、教程、更新记录和一点点粉色废话。">
+    <link rel="canonical" href="https://www.crazychaos.top/blog/">
+    <meta property="og:site_name" content="CrazyChaos">
+    <meta property="og:title" content="博客 · CrazyChaos">
+    <meta property="og:description" content="CrazyChaos 的个人博客，分享游戏作品、软件工具、教程和更新记录。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.crazychaos.top/blog/">
-    <meta property="og:image" content="https://www.crazychaos.top/123/emoji_23.avif">
+    <meta property="og:image" content="https://www.crazychaos.top/my/my.jpg">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,12 +19,10 @@
     <title>博客 · CrazyChaos</title>
     <script src="version-switch.js" data-version="modern"></script>
 
-    <!-- 网页标签页的头像 (Favicon) 相对路径指向 SubscribeTaFFyNya -->
-    <link rel="icon" href="../123/emoji_23.avif" type="image/avif">
-    <link rel="shortcut icon" href="../123/emoji_23.avif" type="image/avif">
-    <link rel="apple-touch-icon" href="../123/emoji_23.avif">
+    <link rel="icon" href="/my/my.jpg" type="image/jpeg">
+    <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
+    <link rel="apple-touch-icon" href="/my/my.jpg">
     <link rel="manifest" href="../manifest.webmanifest">
-    <link rel="canonical" href="https://www.crazychaos.top/blog/">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <!-- 引入 marked 解析 markdown -->
     <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -54,7 +54,7 @@
             if (event.key === appearanceKey || event.key === null) applyTheme();
         });
     </script>
-    <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
+    <link rel="stylesheet" href="/assets/apple.css?v=9">
     <link rel="stylesheet" href="blog.css?v=8">
     <link rel="stylesheet" href="article.css?v=4">
     <link rel="stylesheet" href="/assets/account-ui.css?v=8">
@@ -136,7 +136,7 @@
 
     <!-- 手机端侧边导航栏 -->
     <nav class="glass-sidebar" id="sidebar" aria-label="移动导航">
-        <a href="/" class="sidebar-item">主页</a>
+        <a href="/" class="sidebar-item">首页</a>
         <a href="/blog/" aria-current="page" class="sidebar-item">博客</a>
         <a href="/tools/" class="sidebar-item">小工具</a>
         <a href="https://learn.crazychaos.top" class="sidebar-item">学习</a>
@@ -942,7 +942,8 @@
             });
     </script>
     <script src="list.js?v=286018a5"></script>
-    <script src="article.js?v=4" defer></script>
+    <script src="/assets/page-meta.js?v=9" defer></script>
+    <script src="article.js?v=9" defer></script>
     <script src="manager.js?v=8" defer></script>
 </body>
 </html>

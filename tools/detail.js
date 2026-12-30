@@ -19,6 +19,7 @@ const relatedBlogsSection = document.getElementById('relatedBlogsSection');
 const relatedBlogsGrid = document.getElementById('relatedBlogsGrid');
 
 const catalogTitle = document.title;
+const catalogUrl = document.querySelector('link[rel="canonical"]').href;
 const downloadPath = 'M12 3v12m-5-5 5 5 5-5M4 15v3q0 2 2 2h12q2 0 2-2v-3';
 const externalPath = 'M14 4h6v6m0-6L9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5';
 const fallbackCover = '/123/emoji_1.webp';
@@ -29,6 +30,7 @@ function clearDetail() {
     detailRequest++;
     activeTool = null;
     document.title = catalogTitle;
+    updatePageMeta();
     detailView.hidden = true;
     editToolBtn.hidden = deleteToolBtn.hidden = true;
     detailProblem.hidden = htmlPreviewBox.hidden = softwareDetailBox.hidden = relatedBlogsSection.hidden = true;
@@ -63,6 +65,9 @@ async function loadDetail(slug) {
         activeTool = tool;
         detailView.dataset.state = 'ready';
         document.title = `${tool.title} · ${catalogTitle}`;
+        const url = new URL(catalogUrl);
+        url.searchParams.set('tool', tool.slug || slug);
+        updatePageMeta(url, tool.visibility === 'public' && tool.status === 'published' ? tool.description : '');
     } catch (error) {
         if (request !== detailRequest) return;
         detailView.dataset.state = 'error';

@@ -11,9 +11,16 @@
     <title>小工具 · CrazyChaos</title>
     <meta name="description" content="CrazyChaos 的网页工具、软件客户端、下载资源和教程配套文件。">
     <link rel="canonical" href="https://www.crazychaos.top/tools/">
+    <meta property="og:site_name" content="CrazyChaos">
+    <meta property="og:title" content="小工具 · CrazyChaos">
+    <meta property="og:description" content="CrazyChaos 的网页工具、软件客户端、下载资源和教程配套文件。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.crazychaos.top/tools/">
+    <meta property="og:image" content="https://www.crazychaos.top/my/my.jpg">
     <script src="/tools/version-switch.js" data-version="modern"></script>
+    <link rel="icon" href="/my/my.jpg" type="image/jpeg">
     <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
-    <link rel="apple-touch-icon" href="/123/emoji_23.avif">
+    <link rel="apple-touch-icon" href="/my/my.jpg">
     <link rel="manifest" href="/manifest.webmanifest">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script>
@@ -37,7 +44,7 @@
             if (event.key === appearanceKey || event.key === null) applyTheme();
         });
     </script>
-    <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
+    <link rel="stylesheet" href="/assets/apple.css?v=9">
     <link rel="stylesheet" href="/tools/tools.css?v=8">
     <link rel="stylesheet" href="/assets/account-ui.css?v=8">
     <link rel="stylesheet" href="/assets/management.css?v=8">
@@ -118,7 +125,7 @@
 
     <!-- 手机端侧边导航栏 -->
     <nav class="glass-sidebar" id="sidebar" aria-label="移动导航">
-        <a href="/" class="sidebar-item">主页</a>
+        <a href="/" class="sidebar-item">首页</a>
         <a href="/blog/" class="sidebar-item">博客</a>
         <a href="/tools/" aria-current="page" class="sidebar-item">小工具</a>
         <a href="https://learn.crazychaos.top" class="sidebar-item">学习</a>
@@ -448,7 +455,8 @@
     <div class="toast-container" id="toastContainer" role="status"></div>
     <script src="/assets/profile-popover.js"></script>
     <script src="/tools/app.js"></script>
-    <script src="/tools/detail.js?v=detail-1"></script>
+    <script src="/assets/page-meta.js?v=9"></script>
+    <script src="/tools/detail.js?v=9"></script>
     <script src="/tools/manager.js?v=8"></script>
     <script src="/tools/list.js"></script>
 </body>

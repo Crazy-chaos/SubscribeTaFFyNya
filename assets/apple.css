@@ -346,11 +346,8 @@ body:has(dialog:modal) { overflow: hidden; }
     margin: 16px 0 8px;
 }
 .auth-email-row, .auth-actions, .edit-link-row { display: grid; gap: var(--space-2); }
-.auth-email-row { grid-template-columns: minmax(0, 1fr) minmax(0, 11.5rem); }
 .auth-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-5); }
-.auth-actions + .auth-actions { margin-top: var(--space-2); }
 .auth-actions button { padding-inline: var(--space-2); }
-.auth-actions #logoutBtn { color: var(--danger-text); }
 .auth-turnstile:not(:empty) { display: grid; justify-content: center; margin-top: var(--space-4); }
 .auth-msg:not(:empty) { margin-top: var(--space-3); font-size: var(--text-subhead); }
 .auth-status-strip.active { height: 3px; margin-top: var(--space-3); background: var(--accent); }
@@ -375,9 +372,6 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 .toast-item.show { opacity: 1; }
 .toast-item.error, .auth-msg.error { color: var(--danger-text); }
-@media (max-width: 25rem) {
-    .auth-email-row { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 21rem) {
     .auth-card { padding-inline: 8px; }
 }

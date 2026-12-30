@@ -192,8 +192,8 @@ function renderArticle(data) {
     access = post.locked ? 'locked' : post.visibility;
     const url = new URL(blogUrl);
     url.searchParams.set('post', post.slug);
-    canonical.href = url;
     document.title = post.title + ' · ' + blogTitle;
+    updatePageMeta(url, access === 'public' ? post.summary : '', 'article');
     detailTitle.textContent = post.title;
     detailMeta.innerHTML = `
         ${post.category ? `<strong>${escapeHtml(post.category)}</strong>` : ''}
@@ -270,8 +270,8 @@ function resetArticle() {
     commentContent.value = '';
     commentMsg.textContent = '';
     submitComment.disabled = false;
-    canonical.href = blogUrl;
     document.title = blogTitle;
+    updatePageMeta();
     toggleReaderSearch(false);
 }
 

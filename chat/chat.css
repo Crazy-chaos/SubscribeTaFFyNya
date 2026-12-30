@@ -49,7 +49,7 @@
 .chat-toolbar, .chat-toolbar button, #versionSwitch, .chat-me, .chat-search,
 .chat-main-head, .chat-badges, .chat-notice, .chat-composer-locked, .msg-head,
 .btn-row, .member-row, .pending-row, .info-head, .info-kv, .admin-row, .admin-head,
-.notify-head, .notify-channel-head, .avatar-row, .result-row, .client-heading, .state {
+.notify-head, .notify-channel-head, .result-row, .client-heading, .state {
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -300,7 +300,7 @@
 .chat-modal { width: min(32rem, 100% - 24px); color: var(--label); }
 .chat-modal textarea { resize: vertical; min-height: 80px; }
 .auth-actions button:only-child { grid-column: 1 / -1; }
-.field-hint, .modal-msg:not(:empty), .avatar-row, .avatar-grid, .notify-block .btn-row { margin-top: 12px; }
+.field-hint, .modal-msg:not(:empty), .avatar-grid, .notify-block .btn-row { margin-top: 12px; }
 .field-hint { line-height: 1.55; }
 .auth-modal .toast-item { position: sticky; bottom: 8px; margin-inline: 8px; text-align: center; }
 .result-row {

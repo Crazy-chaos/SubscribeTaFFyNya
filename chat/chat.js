@@ -2218,7 +2218,7 @@
     function wireBase() {
         document.addEventListener('error', function (event) {
             var img = event.target;
-            if (img instanceof HTMLImageElement && img.closest('.conv-avatar, .msg-avatar, .chat-head-avatar, .info-avatar, .chat-me, .avatar-row, #userPill') && img.getAttribute('src') !== '/123/emoji_23.avif') {
+            if (img instanceof HTMLImageElement && img.closest('.conv-avatar, .msg-avatar, .chat-head-avatar, .info-avatar, .chat-me, .account-identity, #userPill') && img.getAttribute('src') !== '/123/emoji_23.avif') {
                 img.src = '/123/emoji_23.avif';
             }
         }, true);

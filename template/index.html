@@ -8,13 +8,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="预览 CrazyChaos 的页面外观、个人简介和邮箱登录。">
+    <meta name="robots" content="noindex">
     <title>新页面模板 · CrazyChaos</title>
     <script src="./version-switch.js" data-version="modern"></script>
 
-    <!-- 网页标签页的头像 (Favicon) -->
-    <link rel="icon" href="../123/emoji_23.avif" type="image/avif">
-    <link rel="shortcut icon" href="../123/emoji_23.avif" type="image/avif">
-    <link rel="apple-touch-icon" href="../123/emoji_23.avif">
+    <link rel="icon" href="/my/my.jpg" type="image/jpeg">
+    <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
+    <link rel="apple-touch-icon" href="/my/my.jpg">
     <link rel="manifest" href="../manifest.webmanifest">
 
     <!-- Cloudflare Turnstile 人机验证必备外部脚本 -->
@@ -41,7 +41,7 @@
             if (event.key === appearanceKey || event.key === null) applyTheme();
         });
     </script>
-    <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
+    <link rel="stylesheet" href="/assets/apple.css?v=9">
     <style>
         /* Only the template preview uses this illustration and compact layout. */
         .preview { max-width: 656px; padding-top: clamp(32px, 7vh, 80px); }
@@ -118,7 +118,7 @@
 
     <!-- 手机端侧边导航栏 -->
     <nav class="glass-sidebar" id="sidebar" aria-label="移动导航">
-        <a href="/" class="sidebar-item">主页</a>
+        <a href="/" class="sidebar-item">首页</a>
         <a href="/blog/" class="sidebar-item">博客</a>
         <a href="/tools/" class="sidebar-item">小工具</a>
         <a href="https://learn.crazychaos.top" class="sidebar-item">学习</a>
