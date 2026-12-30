@@ -2,14 +2,17 @@
 (() => {
     const legacy = document.currentScript.dataset.version === 'legacy';
     const key = 'crazychaos.template.version';
-    const target = new URL(legacy ? './' : './legacy.html', location.href);
-    target.search = location.search;
-    target.hash = location.hash;
+    function switchUrl() {
+        const target = new URL(legacy ? './' : './legacy.html', location.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        return target.href;
+    }
 
     // Resolve a saved choice before the current page initializes any controls.
     try {
         if (!legacy && localStorage.getItem(key) === 'legacy') {
-            location.replace(target.href);
+            location.replace(switchUrl());
             return;
         }
     } catch {
@@ -39,7 +42,7 @@
             } catch {
                 // Do not modify authentication or appearance preferences.
             }
-            location.replace(target.href);
+            location.replace(switchUrl());
         });
         document.querySelector('main').append(button);
     }, { once: true });

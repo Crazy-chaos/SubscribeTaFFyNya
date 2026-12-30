@@ -19,7 +19,19 @@ const uploadFileBtn = document.getElementById('uploadFileBtn');
 const coverUploadIndicator = document.getElementById('coverUploadIndicator');
 const fileUploadIndicator = document.getElementById('fileUploadIndicator');
 
+const metaTabs = metaModal.querySelectorAll('.meta-switch button');
+metaTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        metaTabs.forEach(item => {
+            item.setAttribute('aria-pressed', item === tab);
+            document.getElementById(item.getAttribute('aria-controls')).hidden = item !== tab;
+        });
+    });
+});
+
 function renderAdminMetaList(categories, tags) {
+    document.getElementById('categoryCount').textContent = categories.length;
+    document.getElementById('tagCount').textContent = tags.length;
     const select = document.getElementById('formCategory');
     const previous = select.value;
     select.replaceChildren(new Option('请选择分类', ''));
@@ -28,6 +40,11 @@ function renderAdminMetaList(categories, tags) {
 
     function rows(parent, entries, remove) {
         parent.replaceChildren();
+        if (!entries.length) {
+            const empty = document.createElement('p');
+            empty.textContent = parent === adminCategoryList ? '暂无分类' : '暂无标签';
+            parent.append(empty);
+        }
         for (const item of entries) {
             const row = document.createElement('div');
             const name = document.createElement('span');
@@ -37,7 +54,13 @@ function renderAdminMetaList(categories, tags) {
             button.textContent = '删除';
             button.setAttribute('aria-label', '删除' + item.name);
             button.addEventListener('click', () => remove(item.id));
-            row.append(name, button);
+            row.append(name);
+            if (parent === adminCategoryList && item.sort_order != null) {
+                const weight = document.createElement('span');
+                weight.textContent = '权重 ' + item.sort_order;
+                row.append(weight);
+            }
+            row.append(button);
             parent.append(row);
         }
     }
@@ -200,17 +223,17 @@ document.getElementById('formType').addEventListener('change', (e) => {
     const input = document.getElementById('formDownloadUrl');
 
     if (val === 'html') {
-        label.textContent = '网页 HTML 文件 (上传至R2) *';
-        input.placeholder = '请点击右侧上传 .html 网页资源';
+        label.textContent = '网页 HTML 文件 *';
+        input.placeholder = '请上传 .html 网页资源';
     } else if (val === 'link') {
         label.textContent = '外部跳转 URL *';
         input.placeholder = '输入第三方网页链接，例如：https://github.com/Crazy-chaos/...';
     } else if (val === 'software') {
-        label.textContent = '客户端安装包 (上传至R2) *';
-        input.placeholder = '输入下载链接，或点击右侧上传包文件';
+        label.textContent = '客户端安装包 *';
+        input.placeholder = '输入下载链接或上传安装包';
     } else {
-        label.textContent = '通用资源文件 (上传至R2) *';
-        input.placeholder = '点击右侧上传本地 ZIP/PDF 资源包';
+        label.textContent = '通用资源文件 *';
+        input.placeholder = '输入下载链接或上传资源包';
     }
 });
 

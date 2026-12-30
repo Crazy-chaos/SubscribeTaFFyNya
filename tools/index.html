@@ -38,7 +38,9 @@
         });
     </script>
     <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
-    <link rel="stylesheet" href="/tools/tools.css?v=detail-1">
+    <link rel="stylesheet" href="/tools/tools.css?v=8">
+    <link rel="stylesheet" href="/assets/account-ui.css?v=8">
+    <link rel="stylesheet" href="/assets/management.css?v=8">
 </head>
 <body>
 
@@ -124,76 +126,7 @@
         <a href="https://mail.crazychaos.top" class="sidebar-item" id="mailNavLink">mail</a>
     </nav>
 
-    <!-- 登录模态框 -->
-    <dialog class="auth-modal" id="loginModal" aria-labelledby="loginModalTitle">
-        <form class="auth-card" id="loginForm">
-            <h2 id="loginModalTitle">登录邮箱账号</h2>
-            <label for="loginEmail">邮箱</label>
-            <div class="auth-email-row">
-                <input id="loginEmail" name="email" type="text" inputmode="email" autocomplete="username" placeholder="name" required>
-                <select id="loginDomain" name="domain" aria-label="邮箱域名">
-                    <option value="@crazychaos.top" selected>@crazychaos.top</option>
-                </select>
-            </div>
-            <label for="loginPassword">密码</label>
-            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="输入邮箱密码" required>
-            <div class="auth-turnstile" id="loginTurnstile"></div>
-            <input type="hidden" name="cf-turnstile-response" id="turnstileTokenInput">
-            <div class="auth-actions">
-                <button type="button" id="closeLoginBtn">取消</button>
-                <button type="submit">登录</button>
-            </div>
-            <div class="auth-status-strip" id="loginStatus" aria-hidden="true"></div>
-            <div class="auth-msg" id="loginMsg" role="status"></div>
-        </form>
-    </dialog>
-
-    <!-- 个人设置模态框 -->
-    <dialog class="auth-modal" id="profileModal" aria-labelledby="profileModalTitle">
-        <form class="auth-card" id="profileForm">
-            <div class="auth-profile-head">
-                <img class="auth-avatar" src="/123/emoji_23.avif" alt="">
-                <h2 id="profileModalTitle">个人设置</h2>
-            </div>
-            <label for="nicknameInput">昵称</label>
-            <input id="nicknameInput" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="给自己起个名字">
-            <div class="auth-actions">
-                <button type="button" id="logoutBtn">退出</button>
-                <button type="submit">保存</button>
-            </div>
-            <div class="auth-actions">
-                <button type="button" id="closeProfileBtn">关闭</button>
-                <button type="button" id="goMailBtn">进入邮箱</button>
-            </div>
-            <div class="auth-msg" id="profileMsg" role="status"></div>
-        </form>
-    </dialog>
-
-    <!-- 个人简介自定义模态框 -->
-    <dialog class="auth-modal" id="profileEditModal" aria-labelledby="profileEditModalTitle">
-        <form class="auth-card" id="profileEditForm">
-            <h2 id="profileEditModalTitle">自定义个人简介</h2>
-            <label for="editProfileName">昵称 / ID</label>
-            <input id="editProfileName" type="text" maxlength="20" placeholder="例如：疯狂混沌" required>
-
-            <label for="editProfileBio">一句话简介</label>
-            <input id="editProfileBio" type="text" maxlength="60" placeholder="例如：欢迎访问我的主页！">
-
-            <label for="editProfileAvatar">头像相对路径 / URL</label>
-            <input id="editProfileAvatar" type="text" placeholder="例如：my/my.jpg">
-
-            <h3>社交链接（可填 1–5 个）</h3>
-            <div id="editLinksContainer">
-                <!-- 动态生成5个链接编辑框 -->
-            </div>
-
-            <div class="auth-actions">
-                <button type="button" id="closeProfileEditBtn">取消</button>
-                <button type="submit">保存</button>
-            </div>
-            <div id="profileEditMsg" class="auth-msg" role="status"></div>
-        </form>
-    </dialog>
+    <script src="/assets/account-ui.js?v=8" data-explicit></script>
 
     <main class="page catalog">
         <header class="catalog-bar">
@@ -361,104 +294,117 @@
         <div class="auth-card">
             <div class="modal-header">
                 <h2 id="toolModalTitle">编辑资源</h2>
-                <button type="button" class="close-modal-btn" aria-label="关闭" id="closeToolModal">&times;</button>
+                <button type="button" class="close-modal-btn" aria-label="关闭" id="closeToolModal"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
             </div>
             <form id="toolForm">
                 <input type="hidden" id="formId">
-                <div class="form-grid">
-                    <div class="form-group form-span-2">
-                        <label for="formTitle">资源标题 *</label>
-                        <input type="text" id="formTitle" required placeholder="例如：校园网自动助手">
+                <div class="editor-layout">
+                    <div class="editor-column">
+                        <section class="field-group">
+                            <h3>资源信息</h3>
+                            <div class="form-group">
+                                <label for="formTitle">资源标题 *</label>
+                                <input type="text" id="formTitle" autofocus required placeholder="例如：校园网自动助手">
+                            </div>
+                            <div class="form-group">
+                                <label for="formType">资源类型 *</label>
+                                <select id="formType" required>
+                                    <option value="file">通用下载文件 (ZIP/PDF/PNG)</option>
+                                    <option value="html">网页小工具 (HTML托管)</option>
+                                    <option value="software">软件发布 (支持版本&日志)</option>
+                                    <option value="link">外链资源 (跳转到第三方)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="formDescription">详细介绍</label>
+                                <textarea id="formDescription" placeholder="介绍该小工具的功能和用法…"></textarea>
+                            </div>
+                            <div class="form-group" id="formDownloadUrlRow">
+                                <label for="formDownloadUrl" id="downloadUrlLabel">资源文件 / 下载链接 *</label>
+                                <div class="upload-row">
+                                    <input type="text" id="formDownloadUrl" placeholder="输入下载外链，或选择文件直接上传至R2">
+                                    <button type="button" class="btn" id="uploadFileBtn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 16V3m-5 5 5-5 5 5"/></svg>上传文件</button>
+                                    <span role="status" class="upload-indicator" id="fileUploadIndicator"></span>
+                                </div>
+                                <div class="upload-progress-container" id="fileProgressContainer">
+                                    <div class="upload-progress-bar" id="fileProgressBar"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="formCoverUrl">资源封面</label>
+                                <div class="upload-row">
+                                    <input type="text" id="formCoverUrl" placeholder="输入封面 URL 或选择本地文件上传">
+                                    <button type="button" class="btn" id="uploadCoverBtn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 16V3m-5 5 5-5 5 5"/></svg>上传图片</button>
+                                    <span role="status" class="upload-indicator" id="coverUploadIndicator"></span>
+                                </div>
+                                <div class="upload-progress-container" id="coverProgressContainer">
+                                    <div class="upload-progress-bar" id="coverProgressBar"></div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="field-group">
+                            <h3>版本说明</h3>
+                            <div class="form-group">
+                                <label for="formVersion">版本号（软件必填）</label>
+                                <input type="text" id="formVersion" placeholder="例如：v1.0.2">
+                            </div>
+                            <div class="form-group">
+                                <label for="formChangelog">更新日志</label>
+                                <textarea id="formChangelog" placeholder="软件版本的详细更新说明…"></textarea>
+                            </div>
+                        </section>
                     </div>
-                    <div class="form-group">
-                        <label for="formSlug">URL Slug (唯一标识) *</label>
-                        <input type="text" id="formSlug" required placeholder="例如：school-wifi-helper">
-                    </div>
-                    <div class="form-group">
-                        <label for="formType">资源类型 *</label>
-                        <select id="formType" required>
-                            <option value="file">通用下载文件 (ZIP/PDF/PNG)</option>
-                            <option value="html">网页小工具 (HTML托管)</option>
-                            <option value="software">软件发布 (支持版本&日志)</option>
-                            <option value="link">外链资源 (跳转到第三方)</option>
-                        </select>
-                    </div>
-                    <div class="form-group form-span-2">
-                        <label for="formDescription">详细介绍</label>
-                        <textarea id="formDescription" placeholder="介绍该小工具的功能和用法..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="formCategory">所属分类</label>
-                        <select id="formCategory">
-                            <option value="">请选择分类</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="formTags">标签 (多个标签以英文逗号分隔)</label>
-                        <input type="text" id="formTags" placeholder="例如：实用,工具,在线">
-                    </div>
-                    <div class="form-group">
-                        <label for="formVisibility">可见性 *</label>
-                        <select id="formVisibility" required>
-                            <option value="public">游客公开可见</option>
-                            <option value="login">仅登录用户可见</option>
-                            <option value="role">指定身份组可见</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="formRequiredRole">限制身份组 (逗号分隔，如 vip,beta)</label>
-                        <input type="text" id="formRequiredRole" placeholder="例如：friend,vip">
-                    </div>
-                    <div class="form-group">
-                        <label for="formVersion">软件版本号 (可选，软件类型必须)</label>
-                        <input type="text" id="formVersion" placeholder="例如：v1.0.2">
-                    </div>
-                    <div class="form-group">
-                        <label for="formStatus">状态 *</label>
-                        <select id="formStatus" required>
-                            <option value="published">已发布</option>
-                            <option value="draft" selected>草稿</option>
-                            <option value="hidden">隐藏</option>
-                            <option value="archived">归档 (不可下载)</option>
-                        </select>
-                    </div>
-                    <div class="form-group form-span-2">
-                        <label for="formChangelog">更新日志 (Changelog)</label>
-                        <textarea id="formChangelog" placeholder="软件版本的详细更新说明..."></textarea>
-                    </div>
-                    <div class="form-group form-span-2">
-                        <label for="formCoverUrl">上传封面图片</label>
-                        <div class="upload-row">
-                            <input type="text" id="formCoverUrl" placeholder="输入封面 URL 或选择本地文件上传">
-                            <button type="button" class="btn" id="uploadCoverBtn">上传图片</button>
-                            <span role="status" class="upload-indicator" id="coverUploadIndicator"></span>
-                        </div>
-                        <div class="upload-progress-container" id="coverProgressContainer">
-                            <div class="upload-progress-bar" id="coverProgressBar"></div>
-                        </div>
-                    </div>
-                    <div class="form-group form-span-2" id="formDownloadUrlRow">
-                        <label for="formDownloadUrl" id="downloadUrlLabel">资源文件 / 下载链接 *</label>
-                        <div class="upload-row">
-                            <input type="text" id="formDownloadUrl" placeholder="输入下载外链，或选择文件直接上传至R2">
-                            <button type="button" class="btn" id="uploadFileBtn">上传文件</button>
-                            <span role="status" class="upload-indicator" id="fileUploadIndicator"></span>
-                        </div>
-                        <div class="upload-progress-container" id="fileProgressContainer">
-                            <div class="upload-progress-bar" id="fileProgressBar"></div>
-                        </div>
-                    </div>
-                    <div class="form-group form-span-2">
-                        <label for="formBlogLinks">关联博客文章Slug (多个用英文逗号分隔)</label>
-                        <input type="text" id="formBlogLinks" placeholder="例如：cloudflare-pages-tutorial,hello-world">
-                    </div>
-                    <div class="form-group form-span-2">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="formIsPinned"> 置顶显示
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="formIsFeatured"> 精选推荐
-                        </label>
+                    <div class="editor-column publishing">
+                        <section class="field-group">
+                            <h3>发布设置</h3>
+                            <div class="form-group">
+                                <label for="formStatus">状态 *</label>
+                                <select id="formStatus" required>
+                                    <option value="published">已发布</option>
+                                    <option value="draft" selected>草稿</option>
+                                    <option value="hidden">隐藏</option>
+                                    <option value="archived">归档 (不可下载)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="formVisibility">可见性 *</label>
+                                <select id="formVisibility" required>
+                                    <option value="public">游客公开可见</option>
+                                    <option value="login">仅登录用户可见</option>
+                                    <option value="role">指定身份组可见</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="formRequiredRole">限制身份组（英文逗号分隔）</label>
+                                <input type="text" id="formRequiredRole" placeholder="例如：friend,vip">
+                            </div>
+                            <div class="form-group">
+                                <label for="formCategory">所属分类</label>
+                                <select id="formCategory">
+                                    <option value="">请选择分类</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="formTags">标签（英文逗号分隔）</label>
+                                <input type="text" id="formTags" placeholder="例如：实用,工具,在线">
+                            </div>
+                            <div class="form-group">
+                                <label for="formSlug">网址标识（Slug）*</label>
+                                <input type="text" id="formSlug" required placeholder="例如：school-wifi-helper">
+                            </div>
+                            <div class="form-group">
+                                <label for="formBlogLinks">关联文章 Slug（英文逗号分隔）</label>
+                                <input type="text" id="formBlogLinks" placeholder="例如：cloudflare-pages-tutorial,hello-world">
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="formIsPinned"> 置顶显示
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="formIsFeatured"> 精选推荐
+                                </label>
+                            </div>
+                        </section>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -474,32 +420,28 @@
         <div class="auth-card">
             <div class="modal-header">
                 <h2 id="metaModalTitle">分类与标签管理</h2>
-                <button type="button" class="close-modal-btn" aria-label="关闭" id="closeMetaModal">&times;</button>
+                <button type="button" class="close-modal-btn" aria-label="关闭" id="closeMetaModal"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
             </div>
-            <div class="meta-columns">
-                <div>
-                    <h3>分类管理</h3>
-                    <form id="categoryForm">
-                        <input type="text" id="catName" aria-label="分类名" required placeholder="分类名，例如：实用工具">
-                        <input type="text" id="catIcon" aria-label="分类图标" placeholder="分类图标（可选）">
-                        <input type="number" id="catSort" aria-label="排序权重" placeholder="排序权重，越小越靠前" value="0">
-                        <button type="submit" class="btn">新增分类</button>
-                    </form>
-                    <div id="adminCategoryList">
-                        <!-- 管理列表 -->
-                    </div>
-                </div>
-                <div>
-                    <h3>标签管理</h3>
-                    <form id="tagForm">
-                        <input type="text" id="addTagName" aria-label="新标签名" required placeholder="新标签名，例如：vpn">
-                        <button type="submit" class="btn">新增标签</button>
-                    </form>
-                    <div id="adminTagList">
-                        <!-- 管理列表 -->
-                    </div>
-                </div>
+            <div class="meta-switch" role="group" aria-label="管理内容">
+                <button type="button" aria-pressed="true" aria-controls="categoryPanel">分类 <span id="categoryCount"></span></button>
+                <button type="button" aria-pressed="false" aria-controls="tagPanel">标签 <span id="tagCount"></span></button>
             </div>
+            <section class="meta-panel" id="categoryPanel">
+                <form id="categoryForm">
+                    <label>分类名<input type="text" id="catName" required placeholder="新分类"></label>
+                    <label>图标（可选）<input type="text" id="catIcon" placeholder="分类图标"></label>
+                    <label>排序权重<input type="number" id="catSort" title="越小越靠前" value="0"></label>
+                    <button type="submit" class="btn btn-primary">新增分类</button>
+                </form>
+                <div class="meta-items" id="adminCategoryList"></div>
+            </section>
+            <section class="meta-panel" id="tagPanel" hidden>
+                <form id="tagForm">
+                    <label>标签名<input type="text" id="addTagName" required placeholder="新标签"></label>
+                    <button type="submit" class="btn btn-primary">新增标签</button>
+                </form>
+                <div class="meta-items" id="adminTagList"></div>
+            </section>
         </div>
     </dialog>
 
@@ -507,7 +449,7 @@
     <script src="/assets/profile-popover.js"></script>
     <script src="/tools/app.js"></script>
     <script src="/tools/detail.js?v=detail-1"></script>
-    <script src="/tools/manager.js"></script>
+    <script src="/tools/manager.js?v=8"></script>
     <script src="/tools/list.js"></script>
 </body>
 </html>

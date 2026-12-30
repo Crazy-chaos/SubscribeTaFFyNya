@@ -7,6 +7,7 @@ let currentBlogQuery = '';
 let totalBlogPages = 1;
 const BLOG_PAGE_SIZE = 15;
 let easyMDEInstance = null;
+let managerRequest = 0;
 
 function openBlogManager() {
     openModal(document.getElementById('blogManagerModal'));
@@ -20,7 +21,11 @@ function openBlogManager() {
 
 async function loadBlogList() {
     const tableBody = document.getElementById('blogManagerTableBody');
-    tableBody.innerHTML = '<tr><td colspan="8">正在读取文章…</td></tr>';
+    const request = ++managerRequest;
+    const count = document.getElementById('postCount');
+    count.textContent = '';
+    tableBody.closest('.table-wrap').scrollTop = 0;
+    tableBody.innerHTML = '<tr><td colspan="6">正在读取文章…</td></tr>';
 
     try {
         const query = new URLSearchParams({
@@ -32,9 +37,11 @@ async function loadBlogList() {
 
         const data = await apiFetch(`/blog/admin/list?${query.toString()}`);
 
+        if (request !== managerRequest) return;
+        count.textContent = (data.total ?? data.list?.length ?? 0) + ' 篇';
         tableBody.innerHTML = '';
         if (!data.list || data.list.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="8">没有找到文章</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="6">没有找到文章</td></tr>';
             document.getElementById('blogPaginationRow').style.display = 'none';
             return;
         }
@@ -42,57 +49,29 @@ async function loadBlogList() {
         data.list.forEach(post => {
             const tr = document.createElement('tr');
 
-            // Cover column
             const coverUrl = post.coverUrl || '../123/emoji_1.webp';
-            const coverTd = `<td><img src="${escapeHtml(coverUrl)}" class="blog-post-cover-thumb" alt=""></td>`;
-
-            // Title & Slug
-            const titleTd = `<td>
-                <div>${escapeHtml(post.title)}</div>
-                <div>${escapeHtml(post.slug)}</div>
-            </td>`;
-
-            // Category
-            const categoryTd = `<td><span class="badge">${escapeHtml(post.category || '未分类')}</span></td>`;
-
-            // Visibility
-            let visBadge = '';
-            if (post.visibility === 'public') {
-                visBadge = '<span class="badge visibility-public">公开</span>';
-            } else if (post.visibility === 'logged_in') {
-                visBadge = '<span class="badge visibility-login">仅登录</span>';
-            } else {
-                visBadge = '<span class="badge visibility-role">仅自己</span>';
-            }
-            const visibilityTd = `<td>${visBadge}</td>`;
-
-            // Status
-            let statusBadge = '';
-            if (post.status === 'published') {
-                statusBadge = '<span class="badge">已发布</span>';
-            } else {
-                statusBadge = '<span class="badge">草稿</span>';
-            }
-            const statusTd = `<td>${statusBadge}</td>`;
-
-            // Author
-            const authorName = post.authorNickname || post.authorEmail?.split('@')[0] || post.createdBy || '未知';
-            const authorTd = `<td>
-                <div>${escapeHtml(authorName)}</div>
-                <div>${escapeHtml(post.authorEmail || '')}</div>
-            </td>`;
-
-            // Date
-            const pubDate = post.publishedAt || post.createdAt;
-            const dateStr = pubDate ? new Date(pubDate).toLocaleDateString() : '-';
-            const dateTd = `<td>${dateStr}</td>`;
-
-            // Actions
-            const actionsTd = `<td>
-                <button type="button" class="edit-post">编辑</button>
-                <button type="button" class="delete-post">删除</button>
-            </td>`;
-            tr.innerHTML = coverTd + titleTd + categoryTd + visibilityTd + statusTd + authorTd + dateTd + actionsTd;
+            const author = post.authorNickname || post.authorEmail?.split('@')[0] || post.createdBy || '未知';
+            const date = post.publishedAt || post.createdAt;
+            const visibility = post.visibility === 'public' ? '公开' : post.visibility === 'logged_in' ? '仅登录' : '仅自己';
+            const published = post.status === 'published';
+            tr.innerHTML = `
+                <td class="post-primary">
+                    <div class="post-identity">
+                        <img src="${escapeHtml(coverUrl)}" alt="" class="blog-post-cover-thumb">
+                        <div><strong>${escapeHtml(post.title)}</strong><small>${escapeHtml(post.slug)}</small></div>
+                    </div>
+                </td>
+                <td class="post-category">${escapeHtml(post.category || '未分类')}</td>
+                <td class="post-state">
+                    <span class="publish-badge ${published ? 'published' : ''}">${published ? '已发布' : '草稿'}</span>
+                    <small>${visibility}</small>
+                </td>
+                <td class="post-author">${escapeHtml(author)}<small>${escapeHtml(post.authorEmail || '')}</small></td>
+                <td class="post-date">${date ? new Date(date).toLocaleDateString('zh-CN') : '—'}</td>
+                <td class="post-actions">
+                    <button type="button" class="edit-post">编辑</button>
+                    <button type="button" class="delete-post">删除</button>
+                </td>`;
             tr.querySelector('.edit-post').addEventListener('click', () => editBlogPost(post.slug));
             tr.querySelector('.delete-post').addEventListener('click', () => deleteBlogPost(post.slug, post.title));
             tableBody.appendChild(tr);
@@ -105,7 +84,8 @@ async function loadBlogList() {
         document.getElementById('blogPaginationRow').style.display = totalBlogPages > 1 ? 'flex' : 'none';
 
     } catch (err) {
-        tableBody.innerHTML = `<tr><td colspan="8">加载失败，${escapeHtml(err.message)}</td></tr>`;
+        if (request !== managerRequest) return;
+        tableBody.innerHTML = `<tr><td colspan="6">加载失败，${escapeHtml(err.message)}</td></tr>`;
         document.getElementById('blogPaginationRow').style.display = 'none';
     }
 }
@@ -355,6 +335,18 @@ document.getElementById('publishBlogBtn').addEventListener('click', createBlogPo
 document.getElementById('closeBlogManagerBtn').addEventListener('click', () => {
     closeModal(document.getElementById('blogManagerModal'));
 });
+// Escape leaves fullscreen first, so the editor can restore page scrolling.
+const editorDialog = document.getElementById('blogEditorModal');
+function exitEditorFullscreen(event) {
+    if (!easyMDEInstance?.isFullscreenActive()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    easyMDEInstance.toggleFullScreen();
+}
+editorDialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing) exitEditorFullscreen(event);
+}, true);
+editorDialog.addEventListener('cancel', exitEditorFullscreen);
 document.getElementById('closeBlogEditorBtn').addEventListener('click', () => {
     closeModal(document.getElementById('blogEditorModal'));
 });
@@ -389,7 +381,7 @@ document.getElementById('blogSearchBtn').addEventListener('click', () => {
     loadBlogList();
 });
 document.getElementById('blogSearchInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && !e.isComposing) {
         currentBlogQuery = document.getElementById('blogSearchInput').value.trim();
         currentBlogStatus = document.getElementById('blogStatusFilter').value;
         currentBlogPage = 1;

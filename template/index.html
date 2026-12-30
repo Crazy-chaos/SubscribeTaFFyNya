@@ -52,6 +52,7 @@
         .appearance-row .symbol { background: #6155df; }
         .account-row .symbol { background: #ce397a; }
     </style>
+    <link rel="stylesheet" href="/assets/account-ui.css?v=8">
 </head>
 <body>
 
@@ -125,75 +126,7 @@
         <a href="https://mail.crazychaos.top" class="sidebar-item" id="mailNavLink">mail</a>
     </nav>
 
-    <!-- 登录模态框 -->
-    <dialog class="auth-modal" id="loginModal" aria-labelledby="loginModalTitle">
-        <form class="auth-card" id="loginForm">
-            <h2 id="loginModalTitle">登录邮箱账号</h2>
-            <label for="loginEmail">邮箱</label>
-            <div class="auth-email-row">
-                <input id="loginEmail" name="email" type="text" inputmode="email" autocomplete="username" placeholder="name" required>
-                <select id="loginDomain" name="domain" aria-label="邮箱域名">
-                    <option value="@crazychaos.top" selected>@crazychaos.top</option>
-                </select>
-            </div>
-            <label for="loginPassword">密码</label>
-            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="输入邮箱密码" required>
-            <div class="auth-turnstile" id="loginTurnstile"></div>
-            <div class="auth-actions">
-                <button type="button" id="closeLoginBtn">取消</button>
-                <button type="submit">登录</button>
-            </div>
-            <div class="auth-status-strip" id="loginStatus" aria-hidden="true"></div>
-            <div class="auth-msg" id="loginMsg" role="status"></div>
-        </form>
-    </dialog>
-
-    <!-- 个人设置模态框 -->
-    <dialog class="auth-modal" id="profileModal" aria-labelledby="profileModalTitle">
-        <form class="auth-card" id="profileForm">
-            <div class="auth-profile-head">
-                <img class="auth-avatar" src="../123/emoji_23.avif" alt="">
-                <h2 id="profileModalTitle">个人设置</h2>
-            </div>
-            <label for="nicknameInput">昵称</label>
-            <input id="nicknameInput" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="给自己起个名字">
-            <div class="auth-actions">
-                <button type="button" id="logoutBtn">退出</button>
-                <button type="submit">保存</button>
-            </div>
-            <div class="auth-actions">
-                <button type="button" id="closeProfileBtn">关闭</button>
-                <button type="button" id="goMailBtn">进入邮箱</button>
-            </div>
-            <div class="auth-msg" id="profileMsg" role="status"></div>
-        </form>
-    </dialog>
-
-    <!-- 个人简介自定义模态框 -->
-    <dialog class="auth-modal" id="profileEditModal" aria-labelledby="profileEditModalTitle">
-        <form class="auth-card" id="profileEditForm">
-            <h2 id="profileEditModalTitle">自定义个人简介</h2>
-            <label for="editProfileName">昵称 / ID</label>
-            <input id="editProfileName" type="text" maxlength="20" placeholder="例如：疯狂混沌" required>
-
-            <label for="editProfileBio">一句话简介</label>
-            <input id="editProfileBio" type="text" maxlength="60" placeholder="例如：欢迎访问我的主页！">
-
-            <label for="editProfileAvatar">头像相对路径 / URL</label>
-            <input id="editProfileAvatar" type="text" placeholder="例如：my/my.jpg">
-
-            <h3>社交链接（可填 1–5 个）</h3>
-            <div id="editLinksContainer">
-                <!-- 动态生成5个链接编辑框 -->
-            </div>
-
-            <div class="auth-actions">
-                <button type="button" id="closeProfileEditBtn">取消</button>
-                <button type="submit">保存</button>
-            </div>
-            <div id="profileEditMsg" class="auth-msg" role="status"></div>
-        </form>
-    </dialog>
+    <script src="/assets/account-ui.js?v=8"></script>
 
     <main class="page preview">
         <header class="preview-intro">

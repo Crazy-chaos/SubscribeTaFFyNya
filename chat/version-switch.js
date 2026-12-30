@@ -3,14 +3,17 @@
     const legacy = document.currentScript.dataset.version === 'legacy';
     const client = document.currentScript.hasAttribute('data-client');
     const key = 'crazychaos.chat.version';
-    const destination = new URL(location.href);
-    destination.pathname = client
-        ? (legacy ? '/chat/app-login.html' : '/chat/app-login-legacy.html')
-        : (legacy ? '/chat/' : '/chat/legacy.html');
+    function switchUrl() {
+        const destination = new URL(location.href);
+        destination.pathname = client
+            ? (legacy ? '/chat/app-login.html' : '/chat/app-login-legacy.html')
+            : (legacy ? '/chat/' : '/chat/legacy.html');
+        return destination.href;
+    }
     try {
         if (!legacy && localStorage.getItem(key) === 'legacy') {
             document.documentElement.dataset.switching = 'true';
-            location.replace(destination);
+            location.replace(switchUrl());
             return;
         }
     } catch { /* Direct navigation works without saving the preference. */ }
@@ -38,7 +41,7 @@
                 if (legacy) localStorage.removeItem(key);
                 else localStorage.setItem(key, 'legacy');
             } catch { /* Continue in this tab. */ }
-            location.replace(destination);
+            location.replace(switchUrl());
         });
     }, { once: true });
 })();

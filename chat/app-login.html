@@ -34,12 +34,18 @@
     </script>
     <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
     <link rel="stylesheet" href="/chat/chat.css">
+    <link rel="stylesheet" href="/assets/account-ui.css?v=8">
 </head>
 <body class="client-page">
     <main class="card client-login">
         <div class="client-heading">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="M6 20h6M9 16v4"/><rect x="14" y="8" width="8" height="13" rx="2" fill="var(--bg-cell)"/><path d="M17 18h2"/></svg>
+            <strong>CrazyChaos</strong>
             <div id="versionSlot"></div>
+        </div>
+        <div class="client-pair" aria-hidden="true">
+            <img class="account-portrait" src="/my/my.jpg" width="60" height="60" alt="">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="M6 20h6M9 16v4"/><rect x="14" y="8" width="8" height="13" rx="2" fill="var(--bg-cell)"/><path d="M17 18h2"/></svg></div>
         </div>
         <h1>授权登录到客户端</h1>
         <p>使用当前网站账号登录桌面客户端或手机 App。</p>
@@ -53,7 +59,7 @@
             <summary>客户端没有打开？手动复制凭证</summary>
             <textarea id="tokenBox" readonly aria-label="登录凭证" spellcheck="false"></textarea>
         </details>
-        <p class="warn">只授权给你信任的客户端。请勿截图或分享登录凭证，如有泄露请立即退出登录。</p>
+        <p class="warn">仅授权给你信任的客户端。请勿截图或分享凭证，如有泄露请立即退出登录。</p>
     </main>
 
     <script>
@@ -71,14 +77,14 @@
 
             if (!token) {
                 dot.className = 'dot off';
-                stateText.textContent = '当前浏览器还没登录';
+                stateText.textContent = '请先在浏览器中登录';
                 loginBtn.style.display = 'block';
                 loginBtn.onclick = function () { location.href = '/'; };
                 return;
             }
 
             dot.className = 'dot';
-            stateText.textContent = '已登录，可以授权了';
+            stateText.textContent = '已找到本机登录凭证';
             grantBtn.style.display = 'block';
             tokenBox.value = token;
             manualBox.style.display = 'block';

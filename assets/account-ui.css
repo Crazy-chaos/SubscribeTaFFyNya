@@ -1,0 +1,91 @@
+/* Modern account views only. Color, motion and focus come from apple.css. */
+.account-sheet {
+    width: min(27rem, 100% - 24px);
+    color: var(--label);
+    --inset: clamp(16px, 5vw, 28px);
+}
+.account-sheet .auth-card { padding: var(--inset); }
+.account-sheet h2, .client-login h1 { font-size: 1.625rem; line-height: 1.25; letter-spacing: -.02em; }
+.sheet-heading, .account-identity, .account-links, .account-links button, .client-pair {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+.sheet-heading, .account-links { justify-content: space-between; }
+.sheet-close, #showPassword {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--label-2);
+}
+.sheet-close { background: var(--fill-2); }
+.sheet-close .icon { width: 20px; }
+.account-portrait { display: block; object-fit: cover; border-radius: 50%; }
+.account-note { display: block; margin-top: 4px; font-size: var(--text-subhead); color: var(--label-2); }
+.account-sheet .auth-actions { display: flex; }
+.account-sheet .auth-actions button { width: 100%; min-height: 48px; }
+.account-sheet .auth-msg { overflow-wrap: anywhere; }
+.account-sheet .auth-msg:not(.error) { color: var(--accent-text); }
+.account-sheet :is(input,select) { min-height: 48px; }
+#loginForm { position: relative; padding-top: max(var(--inset), 32px); }
+#loginForm .sheet-close { position: absolute; top: 14px; right: 20px; }
+#loginForm .account-portrait { margin: 0 auto 16px; }
+#loginForm :is(h2, .account-note, .auth-msg) { text-align: center; }
+#loginForm label:first-of-type { margin-top: 24px; }
+#loginForm .auth-email-row { grid-template-columns: minmax(0, 1fr) minmax(0, 11.2rem); }
+#loginDomain { font-size: 1rem; padding-inline: 8px; }
+.password-field { position: relative; }
+#loginPassword { padding-right: 52px; }
+#showPassword { position: absolute; right: 4px; top: calc(50% - 22px); }
+#loginPassword[type="password"] + button .eye-slash { display: none; }
+#loginForm .auth-status-strip.active { position: absolute; inset: auto 10% 0; border-radius: var(--radius-pill); }
+#profileForm .account-identity { margin: 16px 0 24px; }
+.account-identity > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.account-identity #modalAvatarBtn { color: var(--accent-text); font-size: var(--text-subhead); }
+.account-links { margin-top: 20px; border-top: 1px solid var(--fill); padding-top: 12px; }
+.account-links button { font-size: var(--text-callout); color: var(--accent-text); gap: 8px; }
+.account-links #logoutBtn { color: var(--danger-text); }
+#profileEditModal { width: min(38rem, 100% - 24px); }
+#profileEditForm .sheet-heading, #profileEditForm .auth-actions {
+    position: sticky;
+    background: var(--bg-cell);
+    z-index: 1;
+    padding-block: 12px;
+}
+#profileEditForm .sheet-heading { top: 0; margin-top: -12px; }
+#profileEditForm .auth-actions { bottom: 0; margin: 0 0 -12px; }
+.profile-fields > label { display: block; margin: 16px 0 8px; font-size: var(--text-subhead); font-weight: 600; }
+.profile-fields h3 { font-size: var(--text-body); margin-top: 24px; }
+.profile-fields input { scroll-margin-block: 80px; }
+.edit-link-row input { font-size: 1rem; }
+@media (min-width: 32rem) {
+    .edit-link-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .edit-link-row label { grid-column: 1 / -1; }
+}
+@media (max-width: 23rem) {
+    #loginForm .auth-email-row { grid-template-columns: 1fr; }
+    .account-sheet h2 { font-size: var(--text-title-2); }
+}
+@media (max-height: 39rem) {
+    #loginForm { padding-block: 16px; }
+    #loginForm .account-portrait { width: 44px; height: 44px; margin-bottom: 8px; }
+    #loginForm label:first-of-type { margin-top: 12px; }
+    #loginForm .auth-actions { margin-top: 12px; }
+}
+@media (max-height: 27rem) {
+    #profileEditForm .sheet-heading, #profileEditForm .auth-actions { position: static; }
+}
+@media (hover: hover) {
+    .sheet-close:hover, #showPassword:hover { background: var(--fill); color: var(--label); }
+    .account-links button:hover { text-decoration: underline; }
+}
+
+/* The client page stays separate from the website login flow. */
+.client-page .client-login { padding: clamp(20px, 4vw, 32px); text-align: center; }
+.client-heading strong { font-size: var(--text-callout); }
+.client-pair { gap: 20px; justify-content: center; margin: 28px 0 20px; color: var(--accent-text); }
+.client-pair > div { border-radius: 16px; padding: 12px; background: var(--fill-2); }
+.client-pair > div svg { width: 36px; height: 36px; display: block; stroke-width: 1.5; }
+.client-login .state { justify-content: center; font-size: var(--text-subhead); }
+.client-login .warn { text-align: start; line-height: 1.6; }
+.client-login #tokenBox { text-align: start; }

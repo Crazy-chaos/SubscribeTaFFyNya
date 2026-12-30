@@ -2,14 +2,17 @@
 (() => {
     const old = document.currentScript.dataset.version === 'legacy';
     const key = 'crazychaos.home.version';
-    const destination = new URL(old ? '/' : '/legacy.html', location.href);
-    destination.search = location.search;
-    destination.hash = location.hash;
+    function switchUrl() {
+        const destination = new URL(old ? '/' : '/legacy.html', location.href);
+        destination.search = location.search;
+        destination.hash = location.hash;
+        return destination.href;
+    }
 
     // Do not initialize both players or both sets of account controls in one document.
     try {
         if (!old && localStorage.getItem(key) === 'legacy') {
-            location.replace(destination.href);
+            location.replace(switchUrl());
             return;
         }
     } catch {
@@ -42,7 +45,7 @@
             } catch {
                 // Navigation works even in private sessions without persistent storage.
             }
-            location.replace(destination.href);
+            location.replace(switchUrl());
         });
     }, { once: true });
 })();

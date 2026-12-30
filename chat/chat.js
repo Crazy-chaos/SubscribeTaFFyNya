@@ -1303,6 +1303,7 @@
             state.me = null;
             state.isAdmin = false;
             $('adminOpenBtn').style.display = 'none';
+            $('modalAvatarBtn').hidden = true;
             applyAvatar('');
             var st = e.status || 0;
             if (!token && (st === 401 || e.code === 401)) {
@@ -1343,6 +1344,7 @@
         state.gkCache.clear();
         identity = { priv: null, pubB64: null, id: null };
         $('adminOpenBtn').style.display = 'none';
+        $('modalAvatarBtn').hidden = true;
         $('chatMeName').textContent = '游客';
         $('chatMeSub').textContent = '登录后即可发言';
         document.querySelectorAll('dialog.chat-modal[open], #profileModal[open], #profileEditModal[open]').forEach(closeModal);
@@ -1993,18 +1995,11 @@
     }
 
     function addAvatarEntryToProfileModal() {
-        var card = document.querySelector('#profileModal .auth-card');
-        if (!card || $('profileAvatarRow')) return;
-        var row = document.createElement('div');
-        row.className = 'avatar-row';
-        row.id = 'profileAvatarRow';
-        row.innerHTML = '<img id="modalAvatarImg" src="' + esc(assetUrl('/123/emoji_23.avif')) + '" alt="头像">' +
-            '<button type="button" class="btn-sm primary" id="modalAvatarBtn">修改头像</button>';
-        var anchor = card.querySelector('label');
-        card.insertBefore(row, anchor || card.firstChild);
-        row.querySelector('#modalAvatarBtn').onclick = function () {
+        var change = $('modalAvatarBtn');
+        change.hidden = false;
+        change.onclick = function () {
             closeModal($('profileModal'));
-            setTimeout(function () { openAvatarPicker('user'); }, 220);
+            openAvatarPicker('user');
         };
     }
 
@@ -2027,6 +2022,7 @@
                 tab.classList.add('active');
                 var pane = $('pane-' + tab.getAttribute('data-pane'));
                 pane.classList.add('active');
+                pane.scrollTop = 0;
                 loadAdminPane(tab.getAttribute('data-pane')).catch(function (e) {
                     toast(e.message, true);
                 });
@@ -2067,10 +2063,12 @@
         if (pane === 'overview') {
             var s = await capi('/chat/admin/stats');
             $('pane-overview').innerHTML =
-                '<div class="stat-grid">' +
-                stat('在线', s.online) + stat('用户', s.users) + stat('群组', s.groups) +
-                stat('公开群', s.publicGroups) + stat('加密群', s.e2eeGroups) +
-                stat('消息', s.messages) + stat('24 小时消息', s.messages24h) +
+                '<h3>消息与用户</h3><div class="stat-grid">' +
+                stat('当前在线', s.online) + stat('用户总数', s.users) +
+                stat('24 小时消息', s.messages24h) + stat('消息总数', s.messages) +
+                '</div><h3>群组</h3><div class="stat-grid">' +
+                stat('全部群组', s.groups) + stat('公开群', s.publicGroups) + stat('加密群', s.e2eeGroups) +
+                '</div><h3>管理记录</h3><div class="stat-grid">' +
                 stat('待审批', s.pending) + stat('举报', s.reports) + stat('封禁', s.bans) +
                 '</div>' +
                 '<p class="field-hint">版本 ' + esc(s.version) + ' · 数据库 ' + (s.dbBytes / 1024).toFixed(0) + ' KB</p>';
