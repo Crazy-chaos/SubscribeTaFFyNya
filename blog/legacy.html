@@ -1,0 +1,4049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffb6cf">
+    <meta name="description" content="CrazyChaos 的博客，文章元数据保存在 D1，正文保存在 R2，对外展示在 www.crazychaos.top。">
+    <meta property="og:title" content="博客">
+    <meta property="og:description" content="笔记、教程、更新记录和一点点粉色废话。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.crazychaos.top/blog/">
+    <meta property="og:image" content="https://www.crazychaos.top/123/emoji_23.avif">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="博客">
+    <title>博客 · 旧版</title>
+    <meta name="robots" content="noindex">
+    <script src="version-switch.js" data-version="legacy"></script>
+
+    <!-- 网页标签页的头像 (Favicon) 相对路径指向 SubscribeTaFFyNya -->
+    <link rel="icon" href="../123/emoji_23.avif" type="image/avif">
+    <link rel="shortcut icon" href="../123/emoji_23.avif" type="image/avif">
+    <link rel="apple-touch-icon" href="../123/emoji_23.avif">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.crazychaos.top/blog/">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <!-- 引入 marked 解析 markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 引入 highlight.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <!-- EasyMDE Markdown Editor -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.js"></script>
+    <!-- 防闪烁脚本，读取本地 theme 设定 -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        :root {
+            --pink: #ff79c6;
+            --purple: #bd93f9;
+            --text: #ffffff;
+            --muted: rgba(255, 255, 255, 0.78);
+            --glass: rgba(255, 255, 255, 0.22);
+            --glass-strong: rgba(255, 255, 255, 0.38);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --shadow: 0 18px 55px rgba(255, 121, 198, 0.25);
+            --body-bg: #ffb59b;
+            --html-bg: #ffb59b;
+            --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+            --card-bg: rgba(255, 255, 255, 0.21);
+            --card-bg-hover: rgba(255, 255, 255, 0.3);
+            --post-card-bg: rgba(255, 255, 255, 0.2);
+            --post-card-border: rgba(255, 255, 255, 0.36);
+            --navbar-bg: rgba(255, 255, 255, 0.18);
+            --navbar-border: rgba(255, 255, 255, 0.35);
+            --modal-bg: rgba(24, 12, 32, 0.28);
+            --modal-card-bg: rgba(255, 255, 255, 0.25);
+            --modal-card-border: rgba(255, 255, 255, 0.55);
+            --input-bg: rgba(255, 255, 255, 0.18);
+            --input-border: rgba(255, 255, 255, 0.55);
+            --nav-link-color: #fff;
+            --code-bg: rgba(25, 15, 28, 0.55);
+            --transition-speed: 0.4s;
+            --vt-x: 50%;
+            --vt-y: 50%;
+            --vt-duration: 520ms;
+        }
+
+        html.dark {
+            --text: #f8f8f2;
+            --muted: rgba(248, 248, 242, 0.72);
+            --glass: rgba(40, 20, 50, 0.45);
+            --glass-strong: rgba(60, 30, 80, 0.65);
+            --glass-border: rgba(255, 121, 198, 0.35);
+            --shadow: 0 18px 55px rgba(255, 121, 198, 0.15);
+            --body-bg: linear-gradient(-45deg, #1e0f25, #35153f, #1f0b2a, #281035);
+            --html-bg: #180c20;
+            --hero-bg: linear-gradient(135deg, rgba(40, 20, 50, 0.6), rgba(20, 10, 30, 0.45));
+            --card-bg: rgba(40, 20, 50, 0.45);
+            --card-bg-hover: rgba(60, 30, 80, 0.55);
+            --post-card-bg: rgba(40, 20, 50, 0.35);
+            --post-card-border: rgba(255, 121, 198, 0.25);
+            --navbar-bg: rgba(30, 15, 40, 0.5);
+            --navbar-border: rgba(255, 121, 198, 0.3);
+            --modal-bg: rgba(10, 5, 15, 0.65);
+            --modal-card-bg: rgba(50, 25, 60, 0.6);
+            --modal-card-border: rgba(255, 121, 198, 0.4);
+            --input-bg: rgba(30, 15, 40, 0.4);
+            --input-border: rgba(255, 121, 198, 0.4);
+            --nav-link-color: #f8f8f2;
+            --code-bg: rgba(15, 8, 20, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            background: var(--html-bg);
+            overscroll-behavior: contain;
+            transition: background var(--transition-speed) ease;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--body-bg);
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: calc(96px + env(safe-area-inset-top)) 0 calc(36px + env(safe-area-inset-bottom));
+        }
+
+        /* 统一导航栏样式 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(64px + env(safe-area-inset-top));
+            z-index: 1000;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--navbar-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            padding-top: env(safe-area-inset-top);
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .navbar-container {
+            max-width: 1100px;
+            width: 95%;
+            height: 64px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* 个人简介按钮与卡片定位 */
+        .header-profile-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .header-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(255, 121, 198, 0.45);
+            color: var(--pink);
+        }
+
+        .header-profile-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(255, 121, 198, 0.2);
+        }
+
+        /* 悬浮个人卡片 */
+        .profile-popover {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 270px;
+            background: rgba(255, 255, 255, 0.93); /* Opaque premium light glass */
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 121, 198, 0.18), 0 5px 15px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            padding: 24px 16px 16px;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.3s;
+            z-index: 1001;
+            text-align: center;
+        }
+
+        html.dark .profile-popover {
+            background: rgba(26, 12, 36, 0.94); /* Opaque premium dark glass */
+            border: 1px solid rgba(255, 121, 198, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 移出桥接区域 */
+        .profile-popover::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: transparent;
+        }
+
+        .profile-popover.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .profile-edit-trigger {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #5a4b63; /* dark text color */
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            padding: 0;
+        }
+
+        html.dark .profile-edit-trigger {
+            color: rgba(248, 248, 242, 0.6);
+        }
+
+        .profile-edit-trigger:hover {
+            color: var(--pink);
+            background: rgba(255, 121, 198, 0.15);
+            transform: rotate(45deg);
+        }
+
+        .profile-edit-trigger svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .profile-card-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--pink);
+            box-shadow: 0 0 15px rgba(255, 121, 198, 0.3);
+            margin: 0 auto 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card-avatar:hover {
+            transform: scale(1.08) rotate(5deg);
+        }
+
+        .profile-card-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1f0c2b !important; /* dark deep purple for high contrast in light mode */
+            margin-bottom: 6px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        html.dark .profile-card-name {
+            color: #f8f8f2 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-card-bio {
+            font-size: 0.85rem;
+            color: #5b4a68 !important; /* readable dark purple in light mode */
+            margin-bottom: 16px;
+            line-height: 1.4;
+            word-break: break-all;
+        }
+
+        html.dark .profile-card-bio {
+            color: rgba(248, 248, 242, 0.8) !important;
+        }
+
+        .profile-card-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .profile-link-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 121, 198, 0.1);
+            border: 1px solid rgba(255, 121, 198, 0.25);
+            color: #5b4a68;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+        }
+
+        html.dark .profile-link-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 121, 198, 0.2);
+            color: #f8f8f2;
+        }
+
+        .profile-link-item:hover {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #fff;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 15px rgba(255, 121, 198, 0.4);
+        }
+
+        html.dark .profile-link-item:hover {
+            color: #fff;
+        }
+
+        .profile-link-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .edit-link-row {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .edit-link-row label {
+            margin: 0 !important;
+            font-size: 0.85rem;
+            color: var(--pink);
+        }
+
+        /* 电脑端导航链接 (B站左上角布局风格) */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-item {
+            color: var(--nav-link-color);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-item:hover {
+            color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        /* 右侧登录/个人状态 */
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .auth-login-btn,
+        .auth-logout-btn,
+        .auth-user-pill {
+            min-height: 40px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            cursor: pointer;
+        }
+
+        .auth-login-btn {
+            padding: 0 22px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .auth-logout-btn {
+            display: none;
+            padding: 0 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .auth-logout-btn.show {
+            display: block;
+        }
+
+        .auth-user-pill {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 14px 4px 6px;
+            border-radius: 999px;
+            max-width: 260px;
+        }
+
+        .auth-user-pill.show {
+            display: flex;
+        }
+
+        .auth-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 0 10px rgba(255, 121, 198, 0.35);
+        }
+
+        .auth-user-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+        }
+
+        .auth-nickname {
+            font-size: 0.9rem;
+            font-weight: 800;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .auth-email {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .auth-login-btn:hover,
+        .auth-logout-btn:hover,
+        .auth-user-pill:hover {
+            background: var(--glass-strong);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: var(--shadow);
+            color: var(--pink);
+            text-shadow: none;
+        }
+
+        /* 手机端汉堡菜单按钮 */
+        .hamburger-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .hamburger-btn:hover {
+            background: var(--glass-strong);
+            transform: scale(1.05);
+        }
+
+        .hamburger-btn .bar {
+            width: 22px;
+            height: 2.5px;
+            background-color: var(--text);
+            margin: 3px 0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn.active .bar:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+        .hamburger-btn.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-btn.active .bar:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        /* 手机端侧边导航栏 */
+        .glass-sidebar {
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 280px;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid var(--navbar-border);
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            padding: calc(84px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .glass-sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-item {
+            width: 100%;
+            padding: 14px 20px;
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            text-decoration: none;
+            box-sizing: border-box;
+            display: block;
+        }
+
+        .sidebar-item:hover {
+            background: var(--glass-strong);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            color: var(--pink);
+            text-shadow: none;
+        }
+
+        /* 登录/设置弹窗 */
+        .auth-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--modal-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 11000;
+            opacity: 0;
+            transition: opacity 260ms ease, background var(--transition-speed) ease;
+        }
+
+        .auth-modal.open {
+            display: flex;
+        }
+
+        .auth-modal.show {
+            opacity: 1;
+        }
+
+        .auth-card {
+            width: min(420px, 92vw);
+            background: var(--modal-card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--modal-card-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            box-sizing: border-box;
+            color: var(--text);
+            transform: translateY(18px) scale(0.92);
+            opacity: 0;
+            transition:
+                transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 260ms ease,
+                background var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                color var(--transition-speed) ease;
+        }
+
+        .auth-modal.show .auth-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .auth-card h2 {
+            margin: 0 0 18px;
+            color: var(--pink);
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 121, 198, 0.45);
+        }
+
+        .auth-card label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: 700;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+        }
+
+        .auth-card input {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            box-sizing: border-box;
+            border-radius: 15px;
+            border: 1px solid var(--input-border);
+            outline: none;
+            color: var(--text);
+            background: var(--input-bg);
+            box-shadow: inset 0 1px 12px rgba(255, 255, 255, 0.08);
+            font-size: 1rem;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .auth-email-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: stretch;
+        }
+
+        .auth-email-row input {
+            border-radius: 15px 0 0 15px;
+            border-right: 0;
+        }
+
+        .auth-email-row select {
+            height: 46px;
+            padding: 0 12px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid var(--input-border);
+            outline: none;
+            color: var(--text);
+            background: var(--input-bg);
+            box-shadow: inset 0 1px 12px rgba(255, 255, 255, 0.08);
+            font-weight: 700;
+            cursor: pointer;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .auth-email-row option {
+            color: #222;
+        }
+
+        html.dark .auth-email-row option {
+            color: #f8f8f2;
+            background: #281432;
+        }
+
+        .auth-card input::placeholder {
+            color: var(--muted);
+        }
+
+        .auth-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .auth-turnstile {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .auth-actions button {
+            flex: 1;
+            min-height: 44px;
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 800;
+            background: var(--glass);
+            transition: all 0.25s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .auth-actions button:hover {
+            background: var(--glass-strong);
+            color: var(--pink);
+            box-shadow: var(--shadow);
+        }
+
+        .auth-msg {
+            min-height: 20px;
+            margin-top: 14px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .auth-status-strip {
+            position: relative;
+            width: 76px;
+            height: 7px;
+            margin: 16px auto 0;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transform: translateY(-8px) scaleX(0.55);
+            transform-origin: center;
+            transition:
+                opacity 180ms ease,
+                transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                background 220ms ease;
+        }
+
+        .auth-status-strip.active {
+            opacity: 1;
+            transform: translateY(0) scaleX(1);
+        }
+
+        .auth-status-strip.loading::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, rgba(255,255,255,0.35), #ff79c6, rgba(255,255,255,0.35));
+            animation: auth-strip-loading 900ms ease-in-out infinite;
+        }
+
+        .auth-status-strip.success,
+        .auth-status-strip.error {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(255, 121, 198, 0.3);
+        }
+
+        .auth-status-strip.success::after,
+        .auth-status-strip.error::after {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .auth-status-strip.success::after {
+            content: "✓";
+            color: #28d17c;
+        }
+
+        .auth-status-strip.error::after {
+            content: "×";
+            color: #ff4d8d;
+        }
+
+        @keyframes auth-strip-loading {
+            0% {
+                transform: translateX(-110%);
+            }
+            100% {
+                transform: translateX(230%);
+            }
+        }
+
+        .auth-profile-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .auth-profile-head img {
+            width: 48px;
+            height: 48px;
+        }
+
+        .glass-link,
+        .tag-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 20px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            box-shadow: 0 8px 28px rgba(31, 38, 135, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color var(--transition-speed) ease;
+        }
+
+        .glass-link:hover,
+        .tag-button:hover,
+        .tag-button.active {
+            transform: translateY(-2px);
+            background: var(--glass-strong);
+            color: var(--pink);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 200px;
+            display: grid;
+            align-items: end;
+            padding: 38px;
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            background: var(--hero-bg);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            overflow: hidden;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 10px;
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            line-height: 1;
+            color: var(--pink);
+            text-shadow: 0 0 16px rgba(255, 121, 198, 0.48);
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 22px;
+            margin-top: 24px;
+            align-items: start;
+            min-width: 0;
+        }
+
+        .search-panel {
+            margin-top: 24px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            height: 46px;
+            padding: 0 18px;
+            color: var(--text);
+            font: inherit;
+            font-weight: 700;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            outline: none;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--muted);
+        }
+
+        .panel {
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            min-width: 0;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .article-list {
+            display: grid;
+            gap: 16px;
+            padding: 18px;
+        }
+
+        .post-card {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 18px;
+            padding: 16px;
+            min-height: 142px;
+            border-radius: 20px;
+            border: 1px solid var(--post-card-border);
+            background: var(--post-card-bg);
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            min-width: 0;
+        }
+
+        .post-card > span {
+            min-width: 0;
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+            background: var(--card-bg-hover);
+            box-shadow: var(--shadow);
+        }
+
+        .post-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .post-title {
+            margin: 3px 0 8px;
+            font-size: 1.35rem;
+            color: var(--text);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .post-summary {
+            margin: 0 0 12px;
+            color: var(--muted);
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .post-meta,
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .sidebar {
+            padding: 18px;
+            position: sticky;
+            top: 18px;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 14px;
+            font-size: 1.1rem;
+            color: var(--pink);
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-button {
+            min-height: 36px;
+            padding: 0 14px;
+            font-size: 0.92rem;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .detail {
+            display: none;
+            padding: 26px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .detail.open {
+            display: block;
+        }
+
+        .detail h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--text);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .detail-body {
+            margin-top: 24px;
+            color: var(--text);
+            font-size: 1.02rem;
+            line-height: 1.9;
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .detail-body p,
+        .detail-body li,
+        .detail-body blockquote,
+        .detail-body strong {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .detail-body h1,
+        .detail-body h2,
+        .detail-body h3 {
+            color: var(--pink);
+        }
+
+        .detail-body pre {
+            overflow-x: auto;
+            max-width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--code-bg);
+            transition: background var(--transition-speed) ease;
+        }
+
+        .detail-body code {
+            font-family: Consolas, "SFMono-Regular", monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-body img {
+            max-width: 100%;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .detail-body a {
+            color: var(--pink);
+            font-weight: 800;
+            text-decoration-color: var(--pink);
+            text-underline-offset: 4px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* 联动推荐工具卡片 */
+        .related-section {
+            margin-top: 38px;
+        }
+        .related-section h3 {
+            margin: 0 0 18px;
+            color: var(--pink);
+            font-size: 1.4rem;
+        }
+        .related-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .tool-link-card {
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            display: block;
+        }
+        html.dark .tool-link-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 121, 198, 0.2);
+        }
+        .tool-link-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: var(--shadow);
+            border-color: var(--pink);
+        }
+        .tool-link-title {
+            font-weight: bold;
+            margin-bottom: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--pink);
+        }
+        .tool-link-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .comments-panel {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--glass-border);
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .comments-panel h3 {
+            margin: 0 0 14px;
+            color: var(--text);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .comment-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .comment-item,
+        .comment-form,
+        .comment-login-tip {
+            border: 1px solid var(--post-card-border);
+            border-radius: 18px;
+            background: var(--post-card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .comment-item {
+            padding: 14px 16px;
+        }
+
+        .comment-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            min-width: 0;
+            flex-wrap: wrap;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .comment-author {
+            color: var(--text);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .comment-item p {
+            margin: 8px 0 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+        }
+
+        .comment-form {
+            margin-top: 14px;
+            padding: 14px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            min-height: 96px;
+            resize: vertical;
+            padding: 12px 14px;
+            color: var(--text);
+            border-radius: 14px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            outline: none;
+            box-sizing: border-box;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .comment-form textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .comment-actions {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .comment-login-tip {
+            margin-top: 14px;
+            padding: 16px;
+            color: var(--text);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .state {
+            padding: 46px 22px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.8;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .load-more {
+            width: min(240px, 100%);
+            margin: 18px auto 0;
+        }
+
+        .load-more[hidden] {
+            display: none;
+        }
+
+
+
+        /* 适配手机端与小屏幕 */
+        @media (max-width: 768px) {
+            html,
+            body {
+                min-height: 100svh;
+                min-height: 100dvh;
+                overscroll-behavior-y: none;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                background: inherit;
+                z-index: -1;
+            }
+
+            .page {
+                width: min(100% - 20px, 560px);
+                padding-top: calc(84px + env(safe-area-inset-top));
+            }
+
+            /* 移动端导航栏及侧边栏显示控制 */
+            .hamburger-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* 移动端个人简介小窗及按钮微调 */
+            .profile-popover {
+                left: -20px;
+                transform: translateY(10px);
+            }
+            .profile-popover.show {
+                transform: translateY(0);
+            }
+            @media (max-width: 480px) {
+                .header-profile-btn span {
+                    display: none;
+                }
+                .header-profile-btn {
+                    padding: 8px;
+                }
+            }
+
+            .auth-modal {
+                align-items: flex-start;
+                padding-top: calc(92px + env(safe-area-inset-top));
+            }
+
+            .auth-card {
+                width: min(390px, calc(100vw - 32px));
+                border-radius: 26px;
+                transform: translateY(18px) scale(0.92);
+            }
+
+            .hero {
+                padding: 24px;
+                border-radius: 22px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                min-width: 0;
+            }
+
+            .search-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sidebar {
+                position: static;
+                order: -1;
+            }
+
+            .article-list {
+                padding: 12px;
+            }
+
+            .post-card {
+                grid-template-columns: 86px minmax(0, 1fr);
+                gap: 12px;
+                min-height: 112px;
+                padding: 12px;
+                border-radius: 18px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .post-title {
+                font-size: 1.05rem;
+                margin-bottom: 5px;
+            }
+
+            .post-summary {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                margin-bottom: 8px;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+            .detail {
+                padding: 18px;
+                max-width: 100%;
+            }
+
+            .detail-body {
+                font-size: 0.98rem;
+                line-height: 1.85;
+            }
+
+            .detail-body pre {
+                padding: 12px;
+            }
+
+
+        }
+
+        /* RSS Subscription Button */
+        .rss-subscribe-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text);
+            transition: all 0.25s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .rss-subscribe-btn:hover {
+            background: var(--pink);
+            color: #fff;
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 12px var(--pink);
+        }
+
+        /* Toast 气泡提示 */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+            width: min(380px, 90vw);
+        }
+
+        .toast-item {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(255, 121, 198, 0.2);
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        html.dark .toast-item {
+            background: rgba(40, 20, 50, 0.6);
+            border: 1px solid rgba(255, 121, 198, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-item.error {
+            border-color: rgba(255, 77, 141, 0.6);
+            background: rgba(255, 77, 141, 0.25);
+        }
+
+        /* Share Button */
+        .share-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            font-size: 0.82rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .share-btn:hover {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Theme toggle button */
+        .theme-toggle-btn {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--text);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 9999;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--pink);
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        @media (max-width: 768px) {
+            .theme-toggle-btn {
+                right: 16px;
+                bottom: calc(100px + env(safe-area-inset-bottom));
+            }
+        }
+
+        /* 骨架屏样式 */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.12) 25%, rgba(255,255,255,0.24) 37%, rgba(255,255,255,0.12) 63%);
+            background-size: 400% 100%;
+            animation: skeleton-loading 1.4s ease infinite;
+            border-radius: 8px;
+        }
+
+        html.dark .skeleton {
+            background: linear-gradient(90deg, rgba(255,121,198,0.06) 25%, rgba(255,121,198,0.15) 37%, rgba(255,121,198,0.06) 63%);
+            background-size: 400% 100%;
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .skeleton-card {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 18px;
+            padding: 16px;
+            min-height: 142px;
+            border-radius: 20px;
+            border: 1px solid var(--post-card-border);
+            background: var(--post-card-bg);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .skeleton-card {
+                grid-template-columns: 86px minmax(0, 1fr);
+                gap: 12px;
+                min-height: 112px;
+                padding: 12px;
+                border-radius: 18px;
+            }
+        }
+
+        .skeleton-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+        }
+
+        .skeleton-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .skeleton-title {
+            width: 75%;
+            height: 24px;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-summary {
+            width: 90%;
+            height: 42px;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-meta {
+            display: flex;
+            gap: 10px;
+        }
+
+        .skeleton-meta-item {
+            width: 60px;
+            height: 16px;
+        }
+
+        .skeleton-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .skeleton-detail-title {
+            width: 60%;
+            height: 38px;
+        }
+
+        .skeleton-detail-meta {
+            width: 40%;
+            height: 18px;
+            margin-bottom: 20px;
+        }
+
+        .skeleton-detail-line {
+            width: 100%;
+            height: 18px;
+        }
+
+        .skeleton-detail-line.short {
+            width: 80%;
+        }
+
+        /* View Transition Animation */
+        html.dark,
+        html:not(.dark) {
+            view-transition-name: root;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        html[data-theme-to="dark"]::view-transition-new(root) { z-index: 2; }
+        html[data-theme-to="dark"]::view-transition-old(root) { z-index: 1; }
+        html[data-theme-to="light"]::view-transition-old(root) { z-index: 2; }
+        html[data-theme-to="light"]::view-transition-new(root) { z-index: 1; }
+
+        html[data-theme-to="dark"]::view-transition-new(root) {
+            clip-path: circle(0px at var(--vt-x) var(--vt-y));
+            animation: vt-radial-in var(--vt-duration, 520ms) ease-out forwards;
+        }
+
+        html[data-theme-to="light"]::view-transition-old(root) {
+            clip-path: circle(var(--vt-end-radius, 0px) at var(--vt-x) var(--vt-y));
+            animation: vt-radial-out var(--vt-duration, 520ms) ease-out forwards;
+        }
+
+        @keyframes vt-radial-in {
+            from { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+            to   { clip-path: circle(var(--vt-end-radius, 0px) at var(--vt-x) var(--vt-y)); }
+        }
+
+        @keyframes vt-radial-out {
+            from { clip-path: circle(var(--vt-end-radius, 0px) at var(--vt-x) var(--vt-y)); }
+            to   { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+        }
+
+        /* ==========================================================================
+           Blog Management & EasyMDE Custom Styles
+           ========================================================================== */
+
+        /* Admin controls and general glass button */
+        .admin-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+
+        .admin-only {
+            display: none;
+        }
+
+        .glass-btn {
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.25s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .glass-btn:hover {
+            background: var(--glass-strong);
+            transform: translateY(-2px);
+            color: var(--pink);
+        }
+
+        /* Modals and forms */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(24, 12, 32, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 12000;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(720px, 95vw);
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(45, 28, 48, 0.88);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.3);
+            padding: 28px;
+            color: #fff;
+        }
+
+        html.dark .modal-card {
+            background: rgba(26, 12, 36, 0.94);
+            border-color: rgba(255, 121, 198, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(255, 121, 198, 0.45);
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal-btn:hover {
+            color: var(--pink);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .form-span-2 {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--input-bg);
+            color: var(--text);
+            outline: none;
+            font-size: 0.95rem;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--pink);
+            background: var(--glass-strong);
+        }
+
+        select option {
+            background-color: #2d1c30;
+            color: #fff;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            padding: 10px 12px;
+            resize: vertical;
+        }
+
+        .upload-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .upload-row input {
+            flex: 1;
+        }
+
+        .upload-indicator {
+            font-size: 0.8rem;
+            color: var(--pink);
+            font-weight: bold;
+        }
+
+        .upload-progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 99px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .upload-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            border-radius: 99px;
+            transition: width 0.1s ease;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-footer button {
+            height: 40px;
+            padding: 0 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-submit {
+            background: var(--pink);
+            border: 1px solid var(--pink);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 121, 198, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 121, 198, 0.45);
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--pink);
+        }
+
+        /* Blog list inside manager table */
+        .blog-manager-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .blog-manager-table th,
+        .blog-manager-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .blog-manager-table th {
+            font-weight: 800;
+            color: var(--pink);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .blog-manager-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .blog-post-cover-thumb {
+            width: 60px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* EasyMDE Theme Adaptations */
+        .EasyMDEContainer {
+            border: 1px solid var(--glass-border) !important;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--input-bg) !important;
+        }
+
+        .editor-toolbar {
+            border: none !important;
+            border-bottom: 1px solid var(--glass-border) !important;
+            background: var(--glass) !important;
+            opacity: 1 !important;
+        }
+
+        .editor-toolbar button {
+            color: var(--text) !important;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .editor-toolbar button:hover,
+        .editor-toolbar button.active {
+            background: var(--glass-strong) !important;
+            color: var(--pink) !important;
+        }
+
+        .editor-toolbar i.separator {
+            border-right-color: var(--glass-border) !important;
+        }
+
+        .CodeMirror {
+            border: none !important;
+            background: transparent !important;
+            color: var(--text) !important;
+            font-family: inherit !important;
+            font-size: 0.95rem !important;
+            min-height: 250px;
+        }
+
+        .CodeMirror-cursor {
+            border-left-color: var(--text) !important;
+        }
+
+        .editor-preview-side,
+        .editor-preview {
+            background: var(--modal-card-bg) !important;
+            color: var(--text) !important;
+            border: none !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .editor-preview pre {
+            background: rgba(0, 0, 0, 0.2) !important;
+            color: inherit !important;
+        }
+
+        html.dark .editor-preview pre {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Fullscreen and Side-by-Side EasyMDE fixes */
+        .modal-card:has(.CodeMirror-fullscreen) .EasyMDEContainer {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 130000 !important;
+            border-radius: 28px !important;
+            border: none !important;
+            background: transparent !important;
+            overflow: hidden !important;
+        }
+
+        .editor-toolbar.fullscreen {
+            background: rgba(45, 28, 48, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            z-index: 130001 !important;
+            opacity: 1 !important;
+            border-bottom: 1px solid var(--glass-border) !important;
+        }
+        html.dark .editor-toolbar.fullscreen {
+            background: rgba(26, 12, 36, 0.8) !important;
+        }
+
+        .CodeMirror-fullscreen {
+            background: rgba(45, 28, 48, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            z-index: 130000 !important;
+            top: 50px !important;
+            height: calc(100% - 50px) !important;
+        }
+        html.dark .CodeMirror-fullscreen {
+            background: rgba(26, 12, 36, 0.8) !important;
+        }
+
+        .editor-preview-side {
+            background: rgba(45, 28, 48, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            z-index: 130002 !important;
+        }
+        html.dark .editor-preview-side {
+            background: rgba(26, 12, 36, 0.8) !important;
+        }
+
+        /* Prevent scroll and remove padding on the modal-card when editor is in fullscreen/split-preview */
+        .modal-card:has(.CodeMirror-fullscreen) {
+            overflow: hidden !important;
+            padding: 0 !important;
+            height: 85vh !important;
+        }
+
+        .modal-card:has(.CodeMirror-fullscreen) .modal-header,
+        .modal-card:has(.CodeMirror-fullscreen) .modal-footer,
+        .modal-card:has(.CodeMirror-fullscreen) form > .form-grid > .form-group:not(:last-child),
+        .modal-card:has(.CodeMirror-fullscreen) form > .form-grid > .form-group:last-child > label {
+            display: none !important;
+        }
+
+        .modal-card:has(.CodeMirror-fullscreen) form > .form-grid {
+            display: block !important;
+            height: 100% !important;
+        }
+
+        .modal-card:has(.CodeMirror-fullscreen) form {
+            height: 100% !important;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-span-2 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/mobile.css">
+</head>
+<body>
+
+    <!-- 统一导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <!-- 手机端汉堡菜单按钮 -->
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单" type="button">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+
+                <!-- 个人简介悬浮入口 -->
+                <div class="header-profile-container" id="profileContainer">
+                    <button class="header-profile-btn" id="headerProfileBtn" type="button">
+                        <img class="header-profile-avatar" id="headerProfileAvatar" src="../my/my.jpg" alt="头像">
+                        <span>个人简介</span>
+                    </button>
+                    <!-- 悬浮小窗 -->
+                    <div class="profile-popover" id="profilePopover">
+                        <button class="profile-edit-trigger" id="profileEditTrigger" type="button" title="自定义个人简介" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                        <div class="profile-card-content">
+                            <img class="profile-card-avatar" id="profileCardAvatar" src="../my/my.jpg" alt="头像">
+                            <div class="profile-card-name" id="profileCardName">疯狂混沌</div>
+                            <div class="profile-card-bio" id="profileCardBio">欢迎访问我的主页！</div>
+                            <div class="profile-card-links" id="profileCardLinks"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 电脑端左侧导航栏 (B站左上角布局风格) -->
+                <nav class="nav-links">
+                    <a href="/" class="nav-item">首页</a>
+                    <a href="/blog/" class="nav-item">博客</a>
+                    <a href="/tools/" class="nav-item">小工具</a>
+                    <a href="https://learn.crazychaos.top" class="nav-item">学习</a>
+                    <a href="/chat/" class="nav-item">聊天组</a>
+                    <a href="https://mail.crazychaos.top" target="_blank" class="nav-item">mail</a>
+                </nav>
+            </div>
+
+            <!-- 右侧登录/个人状态 -->
+            <div class="auth-section">
+                <button class="auth-login-btn" id="loginBtn" type="button">登录</button>
+
+                <button class="auth-user-pill" id="userPill" type="button" title="设置昵称">
+                    <img class="auth-avatar" src="../123/emoji_23.avif" alt="avatar">
+                    <span class="auth-user-text">
+                        <span class="auth-nickname" id="userNickname">未登录</span>
+                        <span class="auth-email" id="userEmail"></span>
+                    </span>
+                </button>
+
+                <button class="auth-logout-btn" id="quickLogoutBtn" type="button">退出</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 手机端侧边导航栏 -->
+    <div class="glass-sidebar" id="sidebar">
+        <a href="/" class="sidebar-item">主页</a>
+        <a href="/blog/" class="sidebar-item">博客</a>
+        <a href="/tools/" class="sidebar-item">小工具</a>
+        <a href="https://learn.crazychaos.top" class="sidebar-item">学习</a>
+        <a href="/chat/" class="sidebar-item">聊天组</a>
+        <a href="https://mail.crazychaos.top" class="sidebar-item" id="mailNavLink">mail</a>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div class="auth-modal" id="loginModal">
+        <form class="auth-card" id="loginForm">
+            <h2>登录邮箱账号</h2>
+            <label for="loginEmail">邮箱</label>
+            <div class="auth-email-row">
+                <input id="loginEmail" name="email" type="text" inputmode="email" autocomplete="username" placeholder="name" required>
+                <select id="loginDomain" name="domain" aria-label="邮箱域名">
+                    <option value="@crazychaos.top" selected>@crazychaos.top</option>
+                </select>
+            </div>
+            <label for="loginPassword">密码</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="输入邮箱密码" required>
+            <div class="auth-turnstile" id="loginTurnstile"></div>
+            <div class="auth-actions">
+                <button type="button" id="closeLoginBtn">取消</button>
+                <button type="submit">登录</button>
+            </div>
+            <div class="auth-status-strip" id="loginStatus" aria-hidden="true"></div>
+            <div class="auth-msg" id="loginMsg"></div>
+        </form>
+    </div>
+
+    <!-- 个人设置模态框 -->
+    <div class="auth-modal" id="profileModal">
+        <form class="auth-card" id="profileForm">
+            <div class="auth-profile-head">
+                <img class="auth-avatar" src="../123/emoji_23.avif" alt="avatar">
+                <h2>个人设置</h2>
+            </div>
+            <label for="nicknameInput">昵称</label>
+            <input id="nicknameInput" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="给自己起个名字">
+            <div class="auth-actions">
+                <button type="button" id="logoutBtn">退出</button>
+                <button type="submit">保存</button>
+            </div>
+            <div class="auth-actions">
+                <button type="button" id="closeProfileBtn">关闭</button>
+                <button type="button" id="goMailBtn">进入邮箱</button>
+            </div>
+            <div class="auth-msg" id="profileMsg"></div>
+        </form>
+    </div>
+
+    <!-- 个人简介自定义模态框 -->
+    <div class="auth-modal" id="profileEditModal">
+        <form class="auth-card" id="profileEditForm" style="width: min(440px, 95vw);">
+            <h2>自定义个人简介</h2>
+            <label for="editProfileName">昵称 / ID</label>
+            <input id="editProfileName" type="text" maxlength="20" placeholder="例如：疯狂混沌" required>
+
+            <label for="editProfileBio">一句话简介</label>
+            <input id="editProfileBio" type="text" maxlength="60" placeholder="例如：欢迎访问我的主页！">
+
+            <label for="editProfileAvatar">头像相对路径 / URL</label>
+            <input id="editProfileAvatar" type="text" placeholder="例如：my/my.jpg">
+
+            <div style="margin-top: 18px; font-weight: 800; border-bottom: 1px solid var(--glass-border); padding-bottom: 6px; font-size: 0.95rem; color: var(--pink); text-align: left;">社交链接 (可填 1-5 个)</div>
+            <div style="max-height: 200px; overflow-y: auto; padding-right: 4px; margin-top: 8px; display: flex; flex-direction: column; gap: 10px; text-align: left;" id="editLinksContainer">
+                <!-- 动态生成5个链接编辑框 -->
+            </div>
+
+            <div class="auth-actions" style="margin-top: 20px;">
+                <button type="button" id="closeProfileEditBtn">取消</button>
+                <button type="submit">保存</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 博客主页面内容 -->
+    <main class="page">
+        <section class="hero">
+            <div>
+                <h1>博客</h1>
+                <p>这里会显示发布后的笔记、教程、更新记录和一点点粉色废话。</p>
+            </div>
+        </section>
+
+        <!-- 管理员控制 -->
+        <div class="admin-controls admin-only" id="blogAdminControls">
+            <button class="glass-btn" style="padding: 10px 20px; border-radius: 12px;" id="publishBlogBtn">发布博客</button>
+            <button class="glass-btn" style="padding: 10px 20px; border-radius: 12px;" id="manageBlogBtn">管理博客</button>
+        </div>
+
+        <section class="panel search-panel">
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、摘要、分类或标签">
+            <button class="glass-link" type="button" id="searchButton">搜索</button>
+        </section>
+
+        <section class="content-grid">
+            <div>
+                <article class="panel detail" id="detailPanel">
+                    <button class="glass-link" type="button" id="backButton">返回列表</button>
+                    <h2 id="detailTitle"></h2>
+                    <div class="detail-meta" id="detailMeta"></div>
+                    <div class="detail-body" id="detailBody"></div>
+                    <!-- 联动工具推荐 -->
+                    <div class="related-section" id="relatedToolsSection" style="display: none; margin-top: 38px; border-top: 1px solid var(--glass-border); padding-top: 22px;">
+                        <h3 style="color: var(--pink); margin: 0 0 18px; font-size: 1.4rem;">相关小工具与资源：</h3>
+                        <div class="related-tools-grid" id="relatedToolsGrid">
+                            <!-- 联动推荐工具 -->
+                        </div>
+                    </div>
+                    <section class="comments-panel" id="commentsPanel">
+                        <h3>评论</h3>
+                        <div class="comment-list" id="commentList">
+                            <div class="state">正在读取评论...</div>
+                        </div>
+                        <div class="comment-login-tip" id="commentLoginTip">登录后发表评论</div>
+                        <form class="comment-form" id="commentForm" hidden>
+                            <textarea id="commentContent" maxlength="1000" placeholder="写下你的评论"></textarea>
+                            <div class="comment-actions">
+                                <span id="commentMsg"></span>
+                                <button class="glass-link" type="submit">发表</button>
+                            </div>
+                        </form>
+                    </section>
+                </article>
+                <div class="panel article-list" id="articleList">
+                    <div class="state">正在读取博客...</div>
+                </div>
+                <button class="glass-link load-more" type="button" id="loadMoreButton" hidden>加载更多</button>
+            </div>
+            <aside class="panel sidebar">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <h2 style="margin: 0;">分类 / 标签</h2>
+                    <a class="rss-subscribe-btn" href="https://mail.crazychaos.top/api/blog/rss" target="_blank" title="订阅 RSS" aria-label="订阅 RSS">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 11a9 9 0 0 1 9 9"></path>
+                            <path d="M4 4a16 16 0 0 1 16 16"></path>
+                            <circle cx="5" cy="19" r="1"></circle>
+                        </svg>
+                    </a>
+                </div>
+                <div class="tag-cloud" id="tagCloud">
+                    <button class="tag-button active" type="button" data-tag="">全部</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+
+
+    <!-- Toast 容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 博客管理模态框 -->
+    <div class="modal" id="blogManagerModal">
+        <div class="modal-card" style="width: min(1000px, 95vw);">
+            <div class="modal-header">
+                <h2>博客管理面板</h2>
+                <button class="close-modal-btn" id="closeBlogManagerBtn">&times;</button>
+            </div>
+
+            <div class="controls-row" style="margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+                <div class="search-wrapper" style="display: flex; gap: 10px; flex: 1; min-width: 280px;">
+                    <input type="text" class="search-input" id="blogSearchInput" placeholder="输入文章标题、Slug 或摘要搜索...">
+                    <select class="sort-select" id="blogStatusFilter" style="border-radius: 999px; height: 44px; padding: 0 14px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.18); color: #fff; outline: none; cursor: pointer; font-weight: 700;">
+                        <option value="" style="background-color: #2d1c30; color: #fff;">所有状态</option>
+                        <option value="published" style="background-color: #2d1c30; color: #fff;">已发布</option>
+                        <option value="draft" style="background-color: #2d1c30; color: #fff;">草稿</option>
+                    </select>
+                    <button class="glass-btn" style="padding: 0 20px; border-radius: 999px; font-weight: bold; height: 44px;" id="blogSearchBtn">筛选</button>
+                </div>
+                <button class="glass-btn" style="padding: 10px 20px; border-radius: 12px; background: var(--pink); border-color: var(--pink); height: 44px; color: #fff;" id="createPostBtn">新建文章</button>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="blog-manager-table">
+                    <thead>
+                        <tr>
+                            <th>封面</th>
+                            <th>标题</th>
+                            <th>分类</th>
+                            <th>可见性</th>
+                            <th>状态</th>
+                            <th>作者</th>
+                            <th>发布日期</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blogManagerTableBody">
+                        <!-- 动态载入列表 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div style="display: flex; justify-content: center; gap: 14px; margin-top: 20px;" id="blogPaginationRow">
+                <button class="glass-btn" style="padding: 8px 20px; border-radius: 10px; font-weight: bold;" id="prevBlogPageBtn">上一页</button>
+                <span style="align-self: center; font-weight: bold;" id="blogPageIndicator">第 1 页</span>
+                <button class="glass-btn" style="padding: 8px 20px; border-radius: 10px; font-weight: bold;" id="nextBlogPageBtn">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 博客编辑模态框 -->
+    <div class="modal" id="blogEditorModal" style="z-index: 12100;">
+        <div class="modal-card" style="width: min(920px, 95vw);">
+            <div class="modal-header">
+                <h2 id="blogEditorTitle">撰写新文章</h2>
+                <button class="close-modal-btn" id="closeBlogEditorBtn">&times;</button>
+            </div>
+            <form id="blogForm">
+                <input type="hidden" id="blogFormId">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label for="blogFormTitle">文章标题 *</label>
+                        <input type="text" id="blogFormTitle" required placeholder="输入引人注目的标题...">
+                    </div>
+                    <div class="form-group">
+                        <label for="blogFormSlug">URL Slug (唯一标识) *</label>
+                        <input type="text" id="blogFormSlug" required placeholder="例如：my-first-blog-post">
+                    </div>
+                    <div class="form-group">
+                        <label for="blogFormCategory">文章分类 *</label>
+                        <input type="text" id="blogFormCategory" required placeholder="例如：教程、技术、分享等">
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label for="blogFormDescription">文章摘要 / 描述 *</label>
+                        <textarea id="blogFormDescription" required placeholder="一两句话简要描述一下文章内容..." style="height: 60px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="blogFormVisibility">可见性 *</label>
+                        <select id="blogFormVisibility" required>
+                            <option value="public">🔓 游客公开可见</option>
+                            <option value="logged_in">🔒 仅登录用户可见</option>
+                            <option value="private">👁️ 仅自己可见</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="blogFormStatus">发布状态 *</label>
+                        <select id="blogFormStatus" required>
+                            <option value="published">已发布</option>
+                            <option value="draft" selected>草稿</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label for="blogFormTags">标签 (以英文逗号分隔)</label>
+                        <input type="text" id="blogFormTags" placeholder="例如：教程, 技术, cloudflare">
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>上传文章封面</label>
+                        <div class="upload-row">
+                            <input type="text" id="blogFormCoverUrl" placeholder="输入封面图片 URL 或点击上传">
+                            <button type="button" class="glass-btn" style="height:40px; padding: 0 14px; border-radius:10px;" id="uploadBlogCoverBtn">上传图片</button>
+                            <span class="upload-indicator" id="blogCoverUploadIndicator"></span>
+                        </div>
+                        <div class="upload-progress-container" id="blogCoverProgressContainer">
+                            <div class="upload-progress-bar" id="blogCoverProgressBar"></div>
+                        </div>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>文章正文 *</label>
+                        <textarea id="blogEditorTextarea" placeholder="在这里写下你的奇思妙想..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelBlogEditorBtn">取消</button>
+                    <button type="submit" class="btn-submit">保存文章</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. 汉堡菜单逻辑
+        // ==========================================
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        hamburgerBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            sidebar.classList.toggle('open');
+        });
+
+        // 点击空白处关闭侧边栏
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                sidebar.classList.remove('open');
+                hamburgerBtn.classList.remove('active');
+            }
+        });
+
+        // ==========================================
+        // 主题模式切换 (Theme Mode Toggle)
+        // ==========================================
+        const themeToggleBtn = document.createElement('button');
+        themeToggleBtn.className = 'theme-toggle-btn';
+        themeToggleBtn.type = 'button';
+        themeToggleBtn.setAttribute('aria-label', '切换主题');
+        themeToggleBtn.innerHTML = '☀️'; // Default icon
+        document.body.appendChild(themeToggleBtn);
+
+        function updateThemeIcon(isDark) {
+            themeToggleBtn.innerHTML = isDark ? '🌙' : '☀️';
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', isDark ? '#180c20' : '#ffb6cf');
+            }
+        }
+
+        function switchDark(nextIsDark) {
+            if (nextIsDark) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcon(false);
+            }
+        }
+
+        // 初始化载入主题状态
+        const initIsDark = document.documentElement.classList.contains('dark');
+        updateThemeIcon(initIsDark);
+
+        themeToggleBtn.addEventListener('click', (e) => {
+            const nextIsDark = !document.documentElement.classList.contains('dark');
+
+            if (!document.startViewTransition) {
+                switchDark(nextIsDark);
+                return;
+            }
+
+            const x = e.clientX || window.innerWidth / 2;
+            const y = e.clientY || window.innerHeight / 2;
+
+            const maxX = Math.max(x, window.innerWidth - x);
+            const maxY = Math.max(y, window.innerHeight - y);
+            const endRadius = Math.hypot(maxX, maxY);
+
+            const root = document.documentElement;
+            root.setAttribute('data-theme-to', nextIsDark ? 'dark' : 'light');
+            root.style.setProperty('--vt-x', `${x}px`);
+            root.style.setProperty('--vt-y', `${y}px`);
+            root.style.setProperty('--vt-end-radius', `${endRadius + 10}px`);
+
+            const transition = document.startViewTransition(() => {
+                switchDark(nextIsDark);
+            });
+
+            transition.finished.finally(() => {
+                root.removeAttribute('data-theme-to');
+            });
+        });
+
+        // ==========================================
+        // 1. 统一的身份验证与个人设置逻辑
+        // ==========================================
+        const API_BASE = 'https://mail.crazychaos.top/api';
+        const MAIL_URL = 'https://mail.crazychaos.top';
+        const mailNavLink = document.getElementById('mailNavLink');
+        const loginBtn = document.getElementById('loginBtn');
+        const quickLogoutBtn = document.getElementById('quickLogoutBtn');
+        const userPill = document.getElementById('userPill');
+        const userNickname = document.getElementById('userNickname');
+        const userEmail = document.getElementById('userEmail');
+        const loginModal = document.getElementById('loginModal');
+        const profileModal = document.getElementById('profileModal');
+        const loginForm = document.getElementById('loginForm');
+        const profileForm = document.getElementById('profileForm');
+        const loginMsg = document.getElementById('loginMsg');
+        const loginStatus = document.getElementById('loginStatus');
+        const profileMsg = document.getElementById('profileMsg');
+        const nicknameInput = document.getElementById('nicknameInput');
+        const DEFAULT_LOGIN_DOMAIN = '@crazychaos.top';
+
+        if (mailNavLink) {
+            mailNavLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                sidebar.classList.remove('open');
+                hamburgerBtn.classList.remove('active');
+                window.location.assign(MAIL_URL);
+            });
+        }
+
+        let currentUser = null;
+
+        function openModal(modal) {
+            modal.classList.add('open');
+            requestAnimationFrame(() => {
+                modal.classList.add('show');
+            });
+        }
+
+        function closeModal(modal) {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                if (!modal.classList.contains('show')) {
+                    modal.classList.remove('open');
+                }
+            }, 260);
+        }
+
+        function setLoginStatus(status) {
+            loginStatus.className = 'auth-status-strip';
+            if (status) {
+                requestAnimationFrame(() => {
+                    loginStatus.classList.add('active', status);
+                });
+            }
+        }
+
+        function getDisplayName(user) {
+            if (!user) return '未登录';
+            const fallback = user.email ? user.email.split('@')[0] : 'Taffy Fan';
+            return user.nickname || user.name || fallback;
+        }
+
+        function setMessage(target, message, isError = false) {
+            target.textContent = message;
+            target.style.color = isError ? '#ffedf6' : '#fff';
+        }
+
+        function showToast(message, isError = false) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast-item ${isError ? 'error' : ''}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function renderSkeleton(count = 3) {
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                html += `
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-cover"></div>
+                        <div class="skeleton-info">
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-summary"></div>
+                            <div class="skeleton-meta">
+                                <div class="skeleton skeleton-meta-item"></div>
+                                <div class="skeleton skeleton-meta-item"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            articleList.innerHTML = html;
+        }
+
+        function renderDetailSkeleton() {
+            detailTitle.textContent = '';
+            detailMeta.innerHTML = '';
+            detailBody.innerHTML = `
+                <div class="skeleton-detail">
+                    <div class="skeleton skeleton-detail-title"></div>
+                    <div class="skeleton skeleton-detail-meta"></div>
+                    <div class="skeleton skeleton-detail-line"></div>
+                    <div class="skeleton skeleton-detail-line"></div>
+                    <div class="skeleton skeleton-detail-line"></div>
+                    <div class="skeleton skeleton-detail-line short"></div>
+                </div>
+            `;
+        }
+
+        function authHeaders(extra = {}) {
+            const token = localStorage.getItem('token');
+            return {
+                ...(token ? { Authorization: token } : {}),
+                ...extra
+            };
+        }
+
+        function normalizeLoginEmail(email, domain = DEFAULT_LOGIN_DOMAIN) {
+            const value = String(email || '').trim();
+            if (!value) return '';
+            return value.includes('@') ? value : `${value}${domain || DEFAULT_LOGIN_DOMAIN}`;
+        }
+
+        function hasBlogPermission(user) {
+            if (!user) return false;
+            if (user.type === 0) return true;
+            if (!Array.isArray(user.permKeys)) return false;
+            return user.permKeys.includes('*') ||
+                   user.permKeys.includes('blog:manage') ||
+                   user.permKeys.includes('blog:manage_group') ||
+                   user.permKeys.includes('blog:manage_own');
+        }
+
+        function renderUser(user) {
+            currentUser = user;
+
+            const isAdmin = user && (user.type === 0 || (Array.isArray(user.permKeys) && (user.permKeys.includes('*') || user.permKeys.includes('tools:manage') || user.permKeys.includes('blog:manage'))));
+            const editTrigger = document.getElementById('profileEditTrigger');
+            if (editTrigger) {
+                editTrigger.style.display = isAdmin ? 'flex' : 'none';
+            }
+
+            const showBlogControls = hasBlogPermission(user);
+            const adminControlsEl = document.getElementById('blogAdminControls');
+            if (adminControlsEl) {
+                adminControlsEl.style.display = showBlogControls ? 'flex' : 'none';
+            }
+
+            if (!user) {
+                document.body.classList.remove('authenticated');
+                loginBtn.style.display = 'block';
+                quickLogoutBtn.classList.remove('show');
+                userPill.classList.remove('show');
+                if (detailPanel.classList.contains('open')) {
+                    renderCommentForm();
+                }
+                return;
+            }
+
+            loginBtn.style.display = 'none';
+            document.body.classList.add('authenticated');
+            quickLogoutBtn.classList.add('show');
+            userNickname.textContent = getDisplayName(user);
+            userEmail.textContent = user.email || '';
+            nicknameInput.value = user.nickname || '';
+            userPill.classList.add('show');
+            if (detailPanel.classList.contains('open')) {
+                renderCommentForm();
+            }
+        }
+
+        async function apiFetch(path, options = {}) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                credentials: 'include',
+                ...options,
+                headers: {
+                    ...authHeaders({
+                        'Content-Type': 'application/json',
+                        ...(options.headers || {})
+                    })
+                }
+            });
+            const data = await response.json().catch(() => ({ code: response.status, message: '请求失败' }));
+            if (!response.ok || data.code !== 200) {
+                throw new Error(data.message || '请求失败');
+            }
+            return data.data;
+        }
+
+        async function readApiJson(response, fallbackMessage = '请求失败') {
+            const text = await response.text();
+            const body = text.trim();
+            const candidates = [body];
+            if (body.startsWith('null')) {
+                const rest = body.slice(4).trim();
+                if (rest.startsWith('{') || rest.startsWith('[')) candidates.push(rest);
+            }
+            for (const candidate of candidates) {
+                if (!candidate) return { code: response.status, message: fallbackMessage };
+                try {
+                    return JSON.parse(candidate);
+                } catch {
+                    // try next candidate
+                }
+            }
+            return { code: response.status, message: fallbackMessage };
+        }
+
+        async function loadLoginUser() {
+            try {
+                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
+                renderUser(user);
+            } catch (error) {
+                renderUser(null);
+            }
+        }
+
+        let turnstileWidgetId = null;
+        async function initTurnstileWidget() {
+            try {
+                if (turnstileWidgetId !== null && window.turnstile) {
+                    window.turnstile.reset(turnstileWidgetId);
+                    return;
+                }
+                let siteKey = window.turnstileSiteKey;
+                if (!siteKey) {
+                    const config = await apiFetch('/setting/websiteConfig');
+                    siteKey = config.siteKey;
+                    window.turnstileSiteKey = siteKey;
+                    if (config.profileData && window.renderProfile) {
+                        window.renderProfile(config.profileData);
+                    }
+                }
+                if (siteKey && window.turnstile) {
+                    const el = document.getElementById('loginTurnstile');
+                    if (el) {
+                        el.innerHTML = '';
+                        turnstileWidgetId = window.turnstile.render(el, {
+                            sitekey: siteKey,
+                            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+                        });
+                    }
+                }
+            } catch (error) {
+                console.warn('Failed to load Turnstile config:', error);
+            }
+        }
+
+        loginBtn.addEventListener('click', () => {
+            setMessage(loginMsg, '');
+            setLoginStatus('');
+            openModal(loginModal);
+            initTurnstileWidget();
+        });
+
+        userPill.addEventListener('click', () => {
+            if (!currentUser) return;
+            nicknameInput.value = currentUser.nickname || '';
+            setMessage(profileMsg, '');
+            openModal(profileModal);
+        });
+
+        document.getElementById('closeLoginBtn').addEventListener('click', () => closeModal(loginModal));
+        document.getElementById('closeProfileBtn').addEventListener('click', () => closeModal(profileModal));
+        document.getElementById('goMailBtn').addEventListener('click', () => {
+            window.location.href = MAIL_URL;
+        });
+
+        loginModal.addEventListener('click', (event) => {
+            if (event.target === loginModal) closeModal(loginModal);
+        });
+
+        profileModal.addEventListener('click', (event) => {
+            if (event.target === profileModal) closeModal(profileModal);
+        });
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            setMessage(loginMsg, '登录中...');
+            setLoginStatus('loading');
+
+            try {
+                const form = new FormData(loginForm);
+                const turnstileToken = form.get('cf-turnstile-response');
+                if (!turnstileToken) {
+                    throw new Error('请先完成人机验证');
+                }
+                const data = await apiFetch('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: normalizeLoginEmail(form.get('email'), form.get('domain')),
+                        password: form.get('password'),
+                        token: turnstileToken
+                    })
+                });
+
+                if (data?.token) {
+                    localStorage.setItem('token', data.token);
+                }
+
+                await loadLoginUser();
+                loginForm.reset();
+                window.turnstile?.reset();
+                setLoginStatus('success');
+                setMessage(loginMsg, '登录成功');
+                showToast('登录成功！');
+                setTimeout(() => closeModal(loginModal), 720);
+            } catch (error) {
+                window.turnstile?.reset();
+                setLoginStatus('error');
+                setMessage(loginMsg, error.message || '登录失败', true);
+                showToast(error.message || '登录失败', true);
+            }
+        });
+
+        profileForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            setMessage(profileMsg, '保存中...');
+
+            try {
+                const profile = await apiFetch('/my/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ nickname: nicknameInput.value })
+                });
+
+                currentUser = {
+                    ...currentUser,
+                    nickname: profile.nickname
+                };
+                renderUser(currentUser);
+                setMessage(profileMsg, '已保存');
+            } catch (error) {
+                setMessage(profileMsg, error.message || '保存失败', true);
+            }
+        });
+
+        async function logoutCurrentUser(messageTarget = profileMsg) {
+            setMessage(messageTarget, '退出中...');
+
+            try {
+                await apiFetch('/logout', { method: 'DELETE' });
+            } catch (error) {
+                console.warn(error);
+            }
+
+            localStorage.removeItem('token');
+            renderUser(null);
+            closeModal(profileModal);
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
+        quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
+
+        loadLoginUser();
+
+        // ==========================================
+        // 2. 博客读取、展示及交互逻辑
+        // ==========================================
+        const FALLBACK_COVER = '../123/emoji_1.webp';
+        const articleList = document.getElementById('articleList');
+        const tagCloud = document.getElementById('tagCloud');
+        const detailPanel = document.getElementById('detailPanel');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailMeta = document.getElementById('detailMeta');
+        const detailBody = document.getElementById('detailBody');
+        const commentList = document.getElementById('commentList');
+        const commentLoginTip = document.getElementById('commentLoginTip');
+        const commentForm = document.getElementById('commentForm');
+        const commentContent = document.getElementById('commentContent');
+        const commentMsg = document.getElementById('commentMsg');
+        const backButton = document.getElementById('backButton');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const loadMoreButton = document.getElementById('loadMoreButton');
+        let posts = [];
+        let currentTag = '';
+        let currentQuery = '';
+        let currentPage = 1;
+        let totalPosts = 0;
+        let isLoading = false;
+        let activePostSlug = '';
+        const PAGE_SIZE = 10;
+        let initialPostSlug = new URLSearchParams(window.location.search).get('post') || '';
+
+        function escapeHtml(value = '') {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+        }
+
+        function safeMarkdownUrl(url = '') {
+            const value = String(url).trim();
+            if (/^(https?:)?\/\//i.test(value) || value.startsWith('/') || value.startsWith('../') || value.startsWith('./')) {
+                return value;
+            }
+            return '';
+        }
+
+        function markdownToHtml(markdown = '') {
+            if (typeof marked !== 'undefined') {
+                const renderer = new marked.Renderer();
+                renderer.link = function(href, title, text) {
+                    let linkHref = href;
+                    let linkTitle = title;
+                    let linkText = text;
+                    if (href && typeof href === 'object') {
+                        linkHref = href.href;
+                        linkTitle = href.title;
+                        linkText = href.text;
+                    }
+                    const titleAttr = linkTitle ? ` title="${linkTitle}"` : '';
+                    return `<a href="${linkHref}"${titleAttr} target="_blank" rel="noopener noreferrer">${linkText}</a>`;
+                };
+                marked.setOptions({
+                    renderer: renderer,
+                    gfm: true,
+                    breaks: true
+                });
+                return marked.parse(markdown);
+            }
+            const escaped = escapeHtml(markdown);
+            return escaped
+                .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
+                    const safeUrl = safeMarkdownUrl(url);
+                    return safeUrl ? `<img src="${safeUrl}" alt="${alt}">` : match;
+                })
+                .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, text, url) => {
+                    const safeUrl = safeMarkdownUrl(url);
+                    return safeUrl ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${text}</a>` : match;
+                })
+                .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+                .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+                .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n{2,}/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function normalizePost(post) {
+            return {
+                slug: post.slug,
+                title: post.title || '未命名文章',
+                summary: post.summary || '',
+                category: post.category || '',
+                tags: Array.isArray(post.tags) ? post.tags : [],
+                coverUrl: post.coverUrl || FALLBACK_COVER,
+                publishedAt: post.publishedAt || post.createdAt || '',
+                viewCount: post.viewCount || 0,
+                commentCount: post.commentCount || 0,
+                visibility: post.visibility || 'public',
+                author: post.author || {},
+                locked: Boolean(post.locked)
+            };
+        }
+
+        function formatDate(value) {
+            if (!value) return '未发布';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return value;
+            return date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+        }
+
+        function formatAuthor(post) {
+            const email = post.author?.email || '';
+            const nickname = post.author?.nickname || (email ? email.split('@')[0] : 'CrazyChaos');
+            return email ? `${nickname} · ${email}` : nickname;
+        }
+
+        function setState(text) {
+            articleList.innerHTML = `<div class="state">${escapeHtml(text)}</div>`;
+            loadMoreButton.hidden = true;
+        }
+
+        function renderTags() {
+            const tags = new Set();
+            posts.forEach((post) => {
+                if (post.category) tags.add(post.category);
+                post.tags.forEach((tag) => tags.add(tag));
+            });
+            tagCloud.innerHTML = `<button class="tag-button ${currentTag ? '' : 'active'}" type="button" data-tag="">全部</button>`;
+            [...tags].forEach((tag) => {
+                const button = document.createElement('button');
+                button.className = `tag-button ${tag === currentTag ? 'active' : ''}`;
+                button.type = 'button';
+                button.dataset.tag = tag;
+                button.textContent = tag;
+                tagCloud.appendChild(button);
+            });
+        }
+
+        function updateLoadMore() {
+            const hasMore = posts.length < totalPosts && !detailPanel.classList.contains('open');
+            loadMoreButton.hidden = !hasMore;
+            loadMoreButton.textContent = isLoading ? '读取中...' : '加载更多';
+        }
+
+        function renderPosts() {
+            const filtered = currentTag
+                ? posts.filter((post) => post.category === currentTag || post.tags.includes(currentTag))
+                : posts;
+
+            detailPanel.classList.remove('open');
+            articleList.style.display = 'grid';
+
+            if (!filtered.length) {
+                setState(currentTag ? '这个分类暂时没有文章。' : '还没有发布文章。');
+                return;
+            }
+
+            articleList.innerHTML = '';
+            filtered.forEach((post) => {
+                const button = document.createElement('button');
+                button.className = 'post-card';
+                button.type = 'button';
+                button.innerHTML = `
+                    <img class="post-cover" src="${escapeHtml(post.coverUrl)}" alt="">
+                    <span>
+                        <strong class="post-title">${escapeHtml(post.title)}</strong>
+                        <p class="post-summary">${escapeHtml(post.summary || '点开看看这篇写了什么。')}</p>
+                        <span class="post-meta">
+                            <span>${escapeHtml(formatDate(post.publishedAt))}</span>
+                            ${post.category ? `<span>${escapeHtml(post.category)}</span>` : ''}
+                            <span>${escapeHtml(formatAuthor(post))}</span>
+                            <span>${post.viewCount} 阅读</span>
+                            <span>💬 ${post.commentCount || 0} 评论</span>
+                        </span>
+                    </span>
+                `;
+                button.addEventListener('click', () => openPost(post.slug));
+                articleList.appendChild(button);
+            });
+            updateLoadMore();
+        }
+
+        async function loadPosts(reset = true) {
+            if (isLoading) return;
+            isLoading = true;
+            if (reset) {
+                currentPage = 1;
+                totalPosts = 0;
+                posts = [];
+                renderSkeleton(3);
+            }
+            updateLoadMore();
+            try {
+                const query = new URLSearchParams({ page: String(currentPage), pageSize: String(PAGE_SIZE) });
+                if (currentQuery) query.set('q', currentQuery);
+                if (currentTag) query.set('tag', currentTag);
+                const response = await fetch(`${API_BASE}/blog/list?${query.toString()}`, {
+                    credentials: 'include',
+                    headers: authHeaders()
+                });
+                const json = await readApiJson(response);
+                if (!response.ok || json.code !== 200) {
+                    throw new Error(json.message || '读取失败');
+                }
+                const nextPosts = (json.data?.list || []).map(normalizePost);
+                totalPosts = Number(json.data?.total || nextPosts.length);
+                posts = reset ? nextPosts : posts.concat(nextPosts);
+                currentPage += 1;
+                renderTags();
+                renderPosts();
+                if (initialPostSlug) {
+                    const slug = initialPostSlug;
+                    initialPostSlug = '';
+                    openPost(slug, false);
+                }
+            } catch (error) {
+                console.warn(error);
+                posts = [];
+                renderTags();
+                setState('博客 API 还没连上或暂无文章。');
+            } finally {
+                isLoading = false;
+                updateLoadMore();
+            }
+        }
+
+        async function openPost(slug, updateUrl = true) {
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('post', slug);
+                history.pushState(null, '', url);
+            }
+            renderDetailSkeleton();
+            commentList.innerHTML = '<div class="state">正在读取评论...</div>';
+            commentMsg.textContent = '';
+            activePostSlug = slug;
+            articleList.style.display = 'none';
+            loadMoreButton.hidden = true;
+            detailPanel.classList.add('open');
+            try {
+                const response = await fetch(`${API_BASE}/blog/detail/${encodeURIComponent(slug)}`, {
+                    credentials: 'include',
+                    headers: authHeaders()
+                });
+                const json = await readApiJson(response);
+                if (!response.ok || json.code !== 200) {
+                    throw new Error(json.message || '读取失败');
+                }
+                const post = normalizePost(json.data);
+                detailTitle.textContent = post.title;
+                detailMeta.innerHTML = `
+                    <span>${escapeHtml(formatDate(post.publishedAt))}</span>
+                    ${post.category ? `<span>${escapeHtml(post.category)}</span>` : ''}
+                    <span>${escapeHtml(formatAuthor(post))}</span>
+                    <span>${post.viewCount} 阅读</span>
+                    <span>💬 ${post.commentCount || 0} 评论</span>
+                    <button class="share-btn" type="button" id="shareBtn" title="复制文章链接">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                            <polyline points="16 6 12 2 8 6"></polyline>
+                            <line x1="12" y1="2" x2="12" y2="15"></line>
+                        </svg>
+                        分享
+                    </button>
+                `;
+
+                // 绑定分享按钮点击事件
+                const shareBtn = document.getElementById('shareBtn');
+                if (shareBtn) {
+                    shareBtn.addEventListener('click', () => {
+                        const url = new URL(window.location.href);
+                        // Share the permanent article URL even during the temporary legacy preview.
+                        url.pathname = '/blog/';
+                        url.searchParams.set('post', post.slug);
+                        navigator.clipboard.writeText(url.toString())
+                            .then(() => showToast('文章链接已复制到剪贴板！'))
+                            .catch(() => showToast('复制链接失败，请手动复制网址', true));
+                    });
+                }
+
+                detailBody.innerHTML = markdownToHtml(json.data.content || post.summary || '这篇文章暂时没有正文。');
+
+                // 代码高亮
+                document.querySelectorAll('#detailBody pre code').forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+
+                renderCommentForm();
+                loadComments(slug);
+
+                // 联动相关工具推荐
+                const relatedToolsSection = document.getElementById('relatedToolsSection');
+                const relatedToolsGrid = document.getElementById('relatedToolsGrid');
+                if (relatedToolsSection && relatedToolsGrid) {
+                    relatedToolsSection.style.display = 'none';
+                    relatedToolsGrid.innerHTML = '';
+                    try {
+                        const toolsData = await apiFetch('/tools?pageSize=100').catch(() => null);
+                        if (toolsData && toolsData.list) {
+                            const matchedTools = toolsData.list.filter(tool => {
+                                return (tool.relatedBlogs || []).some(blog => blog.slug === slug);
+                            });
+
+                            if (matchedTools.length > 0) {
+                                relatedToolsSection.style.display = 'block';
+                                matchedTools.forEach(tool => {
+                                    const card = document.createElement('a');
+                                    card.className = 'tool-link-card';
+                                    card.href = `/tools/?tool=${encodeURIComponent(tool.slug)}`;
+                                    card.innerHTML = `
+                                        <div class="tool-link-title">⚙️ ${escapeHtml(tool.title)}</div>
+                                        <div class="tool-link-desc">${escapeHtml(tool.description || '查看工具详情 ↗')}</div>
+                                    `;
+                                    relatedToolsGrid.appendChild(card);
+                                });
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('Failed to load related tools:', err);
+                    }
+                }
+            } catch (error) {
+                console.warn(error);
+                detailTitle.textContent = '文章读取失败';
+                detailBody.innerHTML = '<p>稍后再试，或者检查 Worker 的博客 API 是否已经部署。</p>';
+                commentList.innerHTML = '';
+            }
+        }
+
+        function renderCommentForm() {
+            const loggedIn = Boolean(currentUser);
+            commentLoginTip.hidden = loggedIn;
+            commentForm.hidden = !loggedIn;
+        }
+
+        async function loadComments(slug) {
+            try {
+                const response = await fetch(`${API_BASE}/blog/comment/${encodeURIComponent(slug)}`, {
+                    headers: authHeaders()
+                });
+                const json = await readApiJson(response);
+                if (!response.ok || json.code !== 200) {
+                    throw new Error(json.message || '评论读取失败');
+                }
+                const comments = json.data || [];
+                if (!comments.length) {
+                    commentList.innerHTML = '<div class="state">还没有评论。</div>';
+                    return;
+                }
+                commentList.innerHTML = comments.map(comment => `
+                    <article class="comment-item">
+                        <div class="comment-head">
+                            <span class="comment-author">${escapeHtml(comment.nickname || comment.email)}</span>
+                            <span>${escapeHtml(formatDate(comment.createdAt))}</span>
+                        </div>
+                        <p>${escapeHtml(comment.content)}</p>
+                    </article>
+                `).join('');
+            } catch (error) {
+                console.warn(error);
+                commentList.innerHTML = '<div class="state">评论暂时读取失败。</div>';
+            }
+        }
+
+        tagCloud.addEventListener('click', (event) => {
+            const button = event.target.closest('.tag-button');
+            if (!button) return;
+            currentTag = button.dataset.tag || '';
+            tagCloud.querySelectorAll('.tag-button').forEach((item) => item.classList.toggle('active', item === button));
+            loadPosts(true);
+        });
+
+        searchButton.addEventListener('click', () => {
+            currentQuery = searchInput.value.trim();
+            loadPosts(true);
+        });
+
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                currentQuery = searchInput.value.trim();
+                loadPosts(true);
+            }
+        });
+
+        loadMoreButton.addEventListener('click', () => {
+            loadPosts(false);
+        });
+
+        commentForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const content = commentContent.value.trim();
+            if (!activePostSlug || !content) {
+                commentMsg.textContent = content ? '' : '请先填写评论';
+                return;
+            }
+            commentMsg.textContent = '发表中...';
+            try {
+                const response = await fetch(`${API_BASE}/blog/comment/${encodeURIComponent(activePostSlug)}`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: authHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify({ content })
+                });
+                const json = await readApiJson(response);
+                if (!response.ok || json.code !== 200) {
+                    throw new Error(json.message || '发表失败');
+                }
+                commentContent.value = '';
+                commentMsg.textContent = '已发表';
+                showToast('评论发表成功！');
+                await loadComments(activePostSlug);
+            } catch (error) {
+                commentMsg.textContent = error.message || '发表失败，请重新登录后再试';
+                showToast(error.message || '发表失败，请重新登录后再试', true);
+            }
+        });
+
+        backButton.addEventListener('click', () => {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('post');
+            history.pushState(null, '', url.pathname + url.search);
+            renderPosts();
+        });
+
+        window.addEventListener('popstate', () => {
+            const slug = new URLSearchParams(window.location.search).get('post');
+            if (slug) {
+                openPost(slug, false);
+            } else {
+                renderPosts();
+            }
+        });
+
+        loadPosts(true);
+
+        // ==========================================
+        // 个人简介卡片与自定义逻辑
+        // ==========================================
+        (function() {
+            const DEFAULT_PROFILE = {
+                name: "疯狂混沌",
+                bio: "欢迎访问我的主页！",
+                avatar: "my/my.jpg",
+                links: [
+                    { name: "Bilibili", url: "https://space.bilibili.com/1265680561" },
+                    { name: "GitHub", url: "https://github.com/CrazyChaos" },
+                    { name: "", url: "" },
+                    { name: "", url: "" },
+                    { name: "", url: "" }
+                ]
+            };
+            let currentProfileData = DEFAULT_PROFILE;
+
+            function getRelativeAvatarPath(avatarPath) {
+                if (!avatarPath) return '';
+                if (avatarPath.startsWith('http') || avatarPath.startsWith('//') || avatarPath.startsWith('/')) {
+                    return avatarPath;
+                }
+                const path = window.location.pathname;
+                if (path.includes('/blog/') || path.includes('/tools/')) {
+                    return '../' + avatarPath;
+                }
+                return avatarPath;
+            }
+
+            function getLinkIconSVG(name) {
+                const lowercaseName = (name || '').toLowerCase();
+                if (lowercaseName.includes('bilibili') || lowercaseName.includes('b站')) {
+                    return `<svg viewBox="0 0 24 24"><path d="M17.87 2.93a1 1 0 0 1 1.37.28 1 1 0 0 1-.28 1.37l-2.6 1.83H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h1.64l-2.6-1.83A1 1 0 0 1 4.76 3.2a1 1 0 0 1 1.37.28L9.27 7h5.46l3.14-4.07zM18 9H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1zm-8.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>`;
+                }
+                if (lowercaseName.includes('github')) {
+                    return `<svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.162 22 16.418 22 12c0-5.523-4.478-10-10-10z"/></svg>`;
+                }
+                return `<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71a1 1 0 1 0 1.42 1.42l1.72-1.72a3 3 0 0 1 4.24 4.24l-3 3a3 3 0 0 1-4.24 0 1 1 0 0 0-1.42 1.42zM14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71a1 1 0 1 0-1.42-1.42l-1.71 1.71a3 3 0 0 1-4.24-4.24l3-3a3 3 0 0 1 4.24 0 1 1 0 0 0 1.42-1.42z"/></svg>`;
+            }
+
+            function loadProfileData() {
+                const stored = localStorage.getItem('custom_profile_data');
+                if (stored) {
+                    try {
+                        return JSON.parse(stored);
+                    } catch (e) {
+                        return DEFAULT_PROFILE;
+                    }
+                }
+                return DEFAULT_PROFILE;
+            }
+
+            function renderProfile(data) {
+                if (!data) {
+                    data = loadProfileData();
+                }
+                currentProfileData = data;
+                const resolvedAvatar = getRelativeAvatarPath(data.avatar || DEFAULT_PROFILE.avatar);
+
+                // Update header button avatar
+                const headerAvatarEl = document.getElementById('headerProfileAvatar');
+                if (headerAvatarEl) headerAvatarEl.src = resolvedAvatar;
+
+                // Update card contents
+                const cardAvatarEl = document.getElementById('profileCardAvatar');
+                if (cardAvatarEl) cardAvatarEl.src = resolvedAvatar;
+
+                const cardNameEl = document.getElementById('profileCardName');
+                if (cardNameEl) cardNameEl.textContent = data.name || DEFAULT_PROFILE.name;
+
+                const cardBioEl = document.getElementById('profileCardBio');
+                if (cardBioEl) cardBioEl.textContent = data.bio || DEFAULT_PROFILE.bio;
+
+                // Render links
+                const linksContainer = document.getElementById('profileCardLinks');
+                if (linksContainer) {
+                    linksContainer.innerHTML = '';
+                    const activeLinks = (data.links || []).filter(link => link.name && link.url);
+                    activeLinks.forEach(link => {
+                        const a = document.createElement('a');
+                        a.className = 'profile-link-item';
+                        a.href = link.url;
+                        a.target = '_blank';
+                        a.title = link.name;
+                        a.innerHTML = getLinkIconSVG(link.name);
+                        linksContainer.appendChild(a);
+                    });
+                }
+            }
+
+            // Events setup
+            const container = document.getElementById('profileContainer');
+            const popover = document.getElementById('profilePopover');
+            const profileBtn = document.getElementById('headerProfileBtn');
+            const editTrigger = document.getElementById('profileEditTrigger');
+
+            const editModal = document.getElementById('profileEditModal');
+            const editForm = document.getElementById('profileEditForm');
+            const closeEditBtn = document.getElementById('closeProfileEditBtn');
+            const editLinksContainer = document.getElementById('editLinksContainer');
+
+            let hoverTimeout = null;
+
+            function showPopover() {
+                clearTimeout(hoverTimeout);
+                popover.classList.add('show');
+            }
+
+            function hidePopover() {
+                clearTimeout(hoverTimeout);
+                hoverTimeout = setTimeout(() => {
+                    popover.classList.remove('show');
+                }, 200); // 200ms smooth delay
+            }
+
+            // PC hover triggers
+            container.addEventListener('mouseenter', () => {
+                if (window.innerWidth > 768) {
+                    showPopover();
+                }
+            });
+
+            container.addEventListener('mouseleave', () => {
+                if (window.innerWidth > 768) {
+                    hidePopover();
+                }
+            });
+
+            // Click toggle for PC & Mobile
+            profileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = popover.classList.contains('show');
+                if (isOpen) {
+                    popover.classList.remove('show');
+                } else {
+                    showPopover();
+                }
+            });
+
+            popover.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            document.addEventListener('click', () => {
+                popover.classList.remove('show');
+            });
+
+            // Edit trigger
+            editTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // Close popover
+                popover.classList.remove('show');
+
+                // Populate edit inputs
+                const data = currentProfileData;
+                document.getElementById('editProfileName').value = data.name || '';
+                document.getElementById('editProfileBio').value = data.bio || '';
+                document.getElementById('editProfileAvatar').value = data.avatar || '';
+
+                // Render link inputs
+                editLinksContainer.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const link = (data.links && data.links[i]) || { name: '', url: '' };
+                    const div = document.createElement('div');
+                    div.className = 'edit-link-row';
+                    div.innerHTML = `
+                        <label>链接 ${i + 1}${i === 0 ? ' (默认B站)' : i === 1 ? ' (默认GitHub)' : ''}</label>
+                        <input type="text" id="editLinkName_${i}" placeholder="显示名称 (如: Bilibili)" value="${link.name || ''}" style="margin-bottom:4px;">
+                        <input type="url" id="editLinkUrl_${i}" placeholder="链接地址 (https://...)" value="${link.url || ''}">
+                    `;
+                    editLinksContainer.appendChild(div);
+                }
+
+                // Open modal
+                editModal.classList.add('open');
+                requestAnimationFrame(() => {
+                    editModal.classList.add('show');
+                });
+            });
+
+            function closeEditModal() {
+                editModal.classList.remove('show');
+                setTimeout(() => {
+                    if (!editModal.classList.contains('show')) {
+                        editModal.classList.remove('open');
+                    }
+                }, 260);
+            }
+
+            closeEditBtn.addEventListener('click', closeEditModal);
+
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) closeEditModal();
+            });
+
+            editForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('editProfileName').value.trim();
+                const bio = document.getElementById('editProfileBio').value.trim();
+                const avatar = document.getElementById('editProfileAvatar').value.trim();
+
+                const links = [];
+                for (let i = 0; i < 5; i++) {
+                    const linkName = document.getElementById(`editLinkName_${i}`).value.trim();
+                    const linkUrl = document.getElementById(`editLinkUrl_${i}`).value.trim();
+                    links.push({ name: linkName, url: linkUrl });
+                }
+
+                const updatedData = { name, bio, avatar, links };
+
+                try {
+                    await apiFetch('/setting/saveProfile', {
+                        method: 'POST',
+                        body: JSON.stringify(updatedData)
+                    });
+                    localStorage.setItem('custom_profile_data', JSON.stringify(updatedData));
+                    renderProfile(updatedData);
+                    closeEditModal();
+                    alert('保存成功！');
+                } catch (err) {
+                    alert('保存失败: ' + err.message);
+                }
+            });
+
+            // Initial render
+            renderProfile();
+            window.renderProfile = renderProfile;
+        })();
+
+        // Fetch website config on page load to initialize Turnstile sitekey and profile card
+        apiFetch('/setting/websiteConfig')
+            .then(config => {
+                window.turnstileSiteKey = config.siteKey;
+                if (window.renderProfile) {
+                    window.renderProfile(config.profileData);
+                }
+            })
+            .catch(err => {
+                console.warn('Failed to load website config:', err);
+                if (window.renderProfile) {
+                    window.renderProfile(null);
+                }
+            });
+
+        // ==========================================
+        // 博客管理面板与 EasyMDE 编辑器集成 (Blog Management & EasyMDE Integration)
+        // ==========================================
+        let currentBlogPage = 1;
+        let currentBlogStatus = '';
+        let currentBlogQuery = '';
+        let totalBlogPages = 1;
+        const BLOG_PAGE_SIZE = 15;
+        let easyMDEInstance = null;
+
+        function openBlogManager() {
+            openModal(document.getElementById('blogManagerModal'));
+            currentBlogPage = 1;
+            currentBlogStatus = '';
+            currentBlogQuery = '';
+            document.getElementById('blogSearchInput').value = '';
+            document.getElementById('blogStatusFilter').value = '';
+            loadBlogList();
+        }
+
+        async function loadBlogList() {
+            const tableBody = document.getElementById('blogManagerTableBody');
+            tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">正在努力加载博客列表...</td></tr>';
+
+            try {
+                const query = new URLSearchParams({
+                    page: currentBlogPage,
+                    pageSize: BLOG_PAGE_SIZE
+                });
+                if (currentBlogStatus) query.set('status', currentBlogStatus);
+                if (currentBlogQuery) query.set('q', currentBlogQuery);
+
+                const data = await apiFetch(`/blog/admin/list?${query.toString()}`);
+
+                tableBody.innerHTML = '';
+                if (!data.list || data.list.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">暂无博客文章 ＞﹏＜</td></tr>';
+                    document.getElementById('blogPaginationRow').style.display = 'none';
+                    return;
+                }
+
+                data.list.forEach(post => {
+                    const tr = document.createElement('tr');
+
+                    // Cover column
+                    const coverUrl = post.coverUrl || '../123/emoji_1.webp';
+                    const coverTd = `<td><img src="${coverUrl}" class="blog-post-cover-thumb" alt=""></td>`;
+
+                    // Title & Slug
+                    const titleTd = `<td>
+                        <div style="font-weight:bold; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(post.title)}</div>
+                        <div style="font-size:0.75rem; opacity:0.6; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(post.slug)}</div>
+                    </td>`;
+
+                    // Category
+                    const categoryTd = `<td><span class="badge" style="background:rgba(255,255,255,0.15);">${escapeHtml(post.category || '未分类')}</span></td>`;
+
+                    // Visibility
+                    let visBadge = '';
+                    if (post.visibility === 'public') {
+                        visBadge = '<span class="badge visibility-public">🌎 公开</span>';
+                    } else if (post.visibility === 'logged_in') {
+                        visBadge = '<span class="badge visibility-login">🔒 仅登录</span>';
+                    } else {
+                        visBadge = '<span class="badge visibility-role" style="background:#dc3545;">👁️ 仅自己</span>';
+                    }
+                    const visibilityTd = `<td>${visBadge}</td>`;
+
+                    // Status
+                    let statusBadge = '';
+                    if (post.status === 'published') {
+                        statusBadge = '<span class="badge" style="background:#28a745; color:#fff;">已发布</span>';
+                    } else {
+                        statusBadge = '<span class="badge" style="background:#6c757d; color:#fff;">草稿</span>';
+                    }
+                    const statusTd = `<td>${statusBadge}</td>`;
+
+                    // Author
+                    const authorName = post.authorNickname || post.authorEmail?.split('@')[0] || post.createdBy || '未知';
+                    const authorTd = `<td>
+                        <div style="font-weight:500;">${escapeHtml(authorName)}</div>
+                        <div style="font-size:0.7rem; opacity:0.5;">${escapeHtml(post.authorEmail || '')}</div>
+                    </td>`;
+
+                    // Date
+                    const pubDate = post.publishedAt || post.createdAt;
+                    const dateStr = pubDate ? new Date(pubDate).toLocaleDateString() : '-';
+                    const dateTd = `<td>${dateStr}</td>`;
+
+                    // Actions
+                    const actionsTd = `<td>
+                        <div style="display:flex; gap:8px;">
+                            <button class="glass-btn" style="padding:4px 10px; border-radius:6px; font-size:0.8rem;" onclick="editBlogPost('${escapeHtml(post.slug)}')">编辑</button>
+                            <button class="glass-btn" style="padding:4px 10px; border-radius:6px; font-size:0.8rem; background:#dc3545;" onclick="deleteBlogPost('${escapeHtml(post.slug)}', '${escapeHtml(post.title.replace(/'/g, "\\'"))}')">删除</button>
+                        </div>
+                    </td>`;
+
+                    tr.innerHTML = coverTd + titleTd + categoryTd + visibilityTd + statusTd + authorTd + dateTd + actionsTd;
+                    tableBody.appendChild(tr);
+                });
+
+                totalBlogPages = Math.ceil(data.total / BLOG_PAGE_SIZE) || 1;
+                document.getElementById('blogPageIndicator').textContent = `第 ${currentBlogPage} / ${totalBlogPages} 页`;
+                document.getElementById('prevBlogPageBtn').disabled = currentBlogPage === 1;
+                document.getElementById('nextBlogPageBtn').disabled = currentBlogPage === totalBlogPages;
+                document.getElementById('blogPaginationRow').style.display = totalBlogPages > 1 ? 'flex' : 'none';
+
+            } catch (err) {
+                tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:20px; color:#ff4d8d;">加载失败: ${err.message}</td></tr>`;
+                document.getElementById('blogPaginationRow').style.display = 'none';
+            }
+        }
+
+        window.editBlogPost = async (slug) => {
+            try {
+                const post = await apiFetch(`/blog/post/${encodeURIComponent(slug)}`);
+
+                document.getElementById('blogFormId').value = post.postId || post.id || '';
+                document.getElementById('blogFormTitle').value = post.title || '';
+                document.getElementById('blogFormSlug').value = post.slug || '';
+                document.getElementById('blogFormCategory').value = post.category || '';
+                document.getElementById('blogFormDescription').value = post.summary || '';
+                document.getElementById('blogFormVisibility').value = post.visibility || 'public';
+                document.getElementById('blogFormStatus').value = post.status || 'draft';
+                document.getElementById('blogFormTags').value = (post.tags || []).join(', ');
+                document.getElementById('blogFormCoverUrl').value = post.coverKey || '';
+                document.getElementById('blogCoverUploadIndicator').textContent = '';
+
+                document.getElementById('blogEditorTitle').textContent = '编辑文章';
+
+                initEasyMDE(post.content || '');
+                openModal(document.getElementById('blogEditorModal'));
+            } catch (err) {
+                alert('获取文章详情失败: ' + err.message);
+            }
+        };
+
+        window.deleteBlogPost = async (slug, title) => {
+            if (!confirm(`确定要永久删除文章【${title}】吗？此操作无法恢复，且会同步删除其在 R2 的正文与封面文件。`)) return;
+
+            try {
+                await apiFetch(`/blog/post/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+                showToast('删除文章成功！');
+                loadBlogList();
+            } catch (err) {
+                alert('删除文章失败: ' + err.message);
+            }
+        };
+
+        function extractBvid(urlOrId) {
+            if (!urlOrId) return null;
+            const match = urlOrId.match(/(BV[a-zA-Z0-9]{10})/i);
+            return match ? match[1] : null;
+        }
+
+        function makeBilibiliIframe(bvid) {
+            return `<iframe style="width: 100%; aspect-ratio: 16/9;" src="https://player.bilibili.com/player.html?bvid=${bvid}" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>`;
+        }
+
+        function insertBilibiliVideo(editor) {
+            const urlOrId = prompt("请输入 B 站视频链接或 BV 号：\n例如：https://www.bilibili.com/video/BV1GPGR6GEa6");
+            if (!urlOrId) return;
+            const bvid = extractBvid(urlOrId);
+            if (!bvid) {
+                alert("未识别到有效的 B 站 BV 号，请检查输入的链接！");
+                return;
+            }
+            const iframe = makeBilibiliIframe(bvid);
+            const cm = editor.codemirror;
+            const doc = cm.getDoc();
+            const cursor = doc.getCursor();
+            doc.replaceRange(iframe, cursor);
+        }
+
+        function initEasyMDE(initialValue = '') {
+            if (easyMDEInstance) {
+                easyMDEInstance.value(initialValue);
+                setTimeout(() => {
+                    easyMDEInstance.codemirror.refresh();
+                }, 100);
+                return;
+            }
+
+            easyMDEInstance = new EasyMDE({
+                element: document.getElementById('blogEditorTextarea'),
+                initialValue: initialValue,
+                autoDownloadFontAwesome: true,
+                spellChecker: false,
+                autosave: {
+                    enabled: true,
+                    uniqueId: "TaffyBlogEditorAutoSave",
+                    delay: 10000,
+                },
+                renderingConfig: {
+                    codeSyntaxHighlighting: true
+                },
+                syncSideBySidePreviewScroll: false,
+                toolbar: [
+                    { name: "bold", action: EasyMDE.toggleBold, className: "fa fa-bold", title: "加粗 (Ctrl-B)" },
+                    { name: "italic", action: EasyMDE.toggleItalic, className: "fa fa-italic", title: "斜体 (Ctrl-I)" },
+                    { name: "heading", action: EasyMDE.toggleHeadingSmaller, className: "fa fa-header", title: "标题 (Ctrl-H)" },
+                    "|",
+                    { name: "quote", action: EasyMDE.toggleBlockquote, className: "fa fa-quote-left", title: "引用 (Ctrl-')" },
+                    { name: "unordered-list", action: EasyMDE.toggleUnorderedList, className: "fa fa-list-ul", title: "无序列表 (Ctrl-L)" },
+                    { name: "ordered-list", action: EasyMDE.toggleOrderedList, className: "fa fa-list-ol", title: "有序列表 (Ctrl-Alt-L)" },
+                    "|",
+                    { name: "link", action: EasyMDE.drawLink, className: "fa fa-link", title: "插入链接 (Ctrl-K)" },
+                    { name: "image", action: EasyMDE.drawImage, className: "fa fa-picture-o", title: "插入图片 (Ctrl-Alt-I)" },
+                    { name: "table", action: EasyMDE.drawTable, className: "fa fa-table", title: "插入表格" },
+                    { name: "bilibili", action: insertBilibiliVideo, className: "fa fa-play-circle", title: "插入B站视频" },
+                    "|",
+                    { name: "preview", action: EasyMDE.togglePreview, className: "fa fa-eye no-disable", title: "预览 (Ctrl-P)" },
+                    { name: "side-by-side", action: EasyMDE.toggleSideBySide, className: "fa fa-columns no-disable no-mobile", title: "分栏预览 (F9)" },
+                    { name: "fullscreen", action: EasyMDE.toggleFullScreen, className: "fa fa-arrows-alt no-disable no-mobile", title: "全屏 (F11)" },
+                    "|",
+                    { name: "guide", action: () => window.open("https://www.markdownguide.org/basic-syntax/", "_blank"), className: "fa fa-question-circle", title: "Markdown 使用指南" }
+                ]
+            });
+
+            easyMDEInstance.codemirror.on('paste', (cm, e) => {
+                const text = e.clipboardData?.getData('text/plain');
+                if (text) {
+                    const bvid = extractBvid(text);
+                    if (bvid && (text.includes('bilibili.com') || text.startsWith('BV'))) {
+                        e.preventDefault();
+                        const iframe = makeBilibiliIframe(bvid);
+                        const doc = cm.getDoc();
+                        const cursor = doc.getCursor();
+                        doc.replaceRange(iframe, cursor);
+                    }
+                }
+            });
+
+            setTimeout(() => {
+                easyMDEInstance.codemirror.refresh();
+            }, 150);
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = (error) => reject(error);
+            });
+        }
+
+        async function uploadBlogCover(file, indicatorElement, progressBarElement, progressContainerElement) {
+            indicatorElement.textContent = '准备上传...';
+            if (progressContainerElement) {
+                progressContainerElement.style.display = 'block';
+            }
+            if (progressBarElement) {
+                progressBarElement.style.width = '0%';
+            }
+            try {
+                const content = await fileToBase64(file);
+                const payload = JSON.stringify({
+                    content: content,
+                    filename: file.name,
+                    contentType: file.type
+                });
+
+                return new Promise((resolve, reject) => {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('POST', `${API_BASE}/blog/upload`, true);
+
+                    const headers = authHeaders({
+                        'Content-Type': 'application/json'
+                    });
+                    for (const [key, val] of Object.entries(headers)) {
+                        xhr.setRequestHeader(key, val);
+                    }
+
+                    xhr.withCredentials = true;
+
+                    xhr.upload.onprogress = (e) => {
+                        if (e.lengthComputable) {
+                            const percent = Math.round((e.loaded / e.total) * 100);
+                            if (progressBarElement) {
+                                progressBarElement.style.width = `${percent}%`;
+                            }
+                            indicatorElement.textContent = `正在上传 ${percent}%...`;
+                        }
+                    };
+
+                    xhr.onload = () => {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            try {
+                                const response = JSON.parse(xhr.responseText);
+                                if (response.code === 200 && response.data) {
+                                    indicatorElement.textContent = '上传成功 ✓';
+                                    if (progressBarElement) {
+                                        progressBarElement.style.width = '100%';
+                                    }
+                                    setTimeout(() => {
+                                        if (progressContainerElement) {
+                                            progressContainerElement.style.display = 'none';
+                                        }
+                                    }, 2000);
+                                    resolve(response.data.key);
+                                } else {
+                                    throw new Error(response.message || '请求失败');
+                                }
+                            } catch (err) {
+                                indicatorElement.textContent = '上传失败 ✕';
+                                if (progressContainerElement) progressContainerElement.style.display = 'none';
+                                alert('图片上传失败: ' + err.message);
+                                reject(err);
+                            }
+                        } else {
+                            indicatorElement.textContent = '上传失败 ✕';
+                            if (progressContainerElement) progressContainerElement.style.display = 'none';
+                            alert('图片上传失败: 状态码 ' + xhr.status);
+                            reject(new Error('上传失败'));
+                        }
+                    };
+
+                    xhr.onerror = (err) => {
+                        indicatorElement.textContent = '上传失败 ✕';
+                        if (progressContainerElement) progressContainerElement.style.display = 'none';
+                        alert('网络上传错误');
+                        reject(err);
+                    };
+
+                    xhr.send(payload);
+                });
+            } catch (err) {
+                indicatorElement.textContent = '上传失败 ✕';
+                if (progressContainerElement) progressContainerElement.style.display = 'none';
+                alert('读取图片失败: ' + err.message);
+                throw err;
+            }
+        }
+
+        // 博客事件监听器绑定 (Event Listeners Binding)
+        document.getElementById('manageBlogBtn').addEventListener('click', openBlogManager);
+
+        document.getElementById('publishBlogBtn').addEventListener('click', () => {
+            document.getElementById('blogForm').reset();
+            document.getElementById('blogFormId').value = '';
+            document.getElementById('blogFormStatus').value = 'draft';
+            document.getElementById('blogFormVisibility').value = 'public';
+            document.getElementById('blogCoverUploadIndicator').textContent = '';
+            document.getElementById('blogEditorTitle').textContent = '撰写新文章';
+
+            initEasyMDE('');
+            openModal(document.getElementById('blogEditorModal'));
+        });
+
+        document.getElementById('closeBlogManagerBtn').addEventListener('click', () => {
+            closeModal(document.getElementById('blogManagerModal'));
+        });
+        document.getElementById('closeBlogEditorBtn').addEventListener('click', () => {
+            closeModal(document.getElementById('blogEditorModal'));
+        });
+        document.getElementById('cancelBlogEditorBtn').addEventListener('click', () => {
+            closeModal(document.getElementById('blogEditorModal'));
+        });
+
+        document.getElementById('createPostBtn').addEventListener('click', () => {
+            document.getElementById('blogForm').reset();
+            document.getElementById('blogFormId').value = '';
+            document.getElementById('blogFormStatus').value = 'draft';
+            document.getElementById('blogFormVisibility').value = 'public';
+            document.getElementById('blogCoverUploadIndicator').textContent = '';
+            document.getElementById('blogEditorTitle').textContent = '撰写新文章';
+
+            initEasyMDE('');
+            openModal(document.getElementById('blogEditorModal'));
+        });
+
+        document.getElementById('uploadBlogCoverBtn').addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async () => {
+                if (input.files && input.files[0]) {
+                    const key = await uploadBlogCover(
+                        input.files[0],
+                        document.getElementById('blogCoverUploadIndicator'),
+                        document.getElementById('blogCoverProgressBar'),
+                        document.getElementById('blogCoverProgressContainer')
+                    );
+                    document.getElementById('blogFormCoverUrl').value = key;
+                }
+            };
+            input.click();
+        });
+
+        document.getElementById('blogSearchBtn').addEventListener('click', () => {
+            currentBlogQuery = document.getElementById('blogSearchInput').value.trim();
+            currentBlogStatus = document.getElementById('blogStatusFilter').value;
+            currentBlogPage = 1;
+            loadBlogList();
+        });
+        document.getElementById('blogSearchInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                currentBlogQuery = document.getElementById('blogSearchInput').value.trim();
+                currentBlogStatus = document.getElementById('blogStatusFilter').value;
+                currentBlogPage = 1;
+                loadBlogList();
+            }
+        });
+
+        document.getElementById('prevBlogPageBtn').addEventListener('click', () => {
+            if (currentBlogPage > 1) {
+                currentBlogPage -= 1;
+                loadBlogList();
+            }
+        });
+        document.getElementById('nextBlogPageBtn').addEventListener('click', () => {
+            if (currentBlogPage < totalBlogPages) {
+                currentBlogPage += 1;
+                loadBlogList();
+            }
+        });
+
+        document.getElementById('blogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('blogFormId').value;
+
+            const content = easyMDEInstance ? easyMDEInstance.value() : '';
+            if (!content.trim()) {
+                alert('文章正文不能为空！');
+                return;
+            }
+
+            const payload = {
+                title: document.getElementById('blogFormTitle').value.trim(),
+                slug: document.getElementById('blogFormSlug').value.trim(),
+                summary: document.getElementById('blogFormDescription').value.trim(),
+                category: document.getElementById('blogFormCategory').value.trim(),
+                tags: document.getElementById('blogFormTags').value.split(',').map(t => t.trim()).filter(Boolean),
+                visibility: document.getElementById('blogFormVisibility').value,
+                status: document.getElementById('blogFormStatus').value,
+                coverKey: document.getElementById('blogFormCoverUrl').value.trim(),
+                content: content
+            };
+            if (id) {
+                payload.id = id;
+            }
+
+            try {
+                await apiFetch('/blog/post', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                if (easyMDEInstance) {
+                    easyMDEInstance.clearAutosavedValue();
+                }
+
+                closeModal(document.getElementById('blogEditorModal'));
+                showToast('文章保存成功！');
+
+                // If we are currently viewing the management table, reload it
+                const managerModal = document.getElementById('blogManagerModal');
+                if (managerModal.classList.contains('open')) {
+                    loadBlogList();
+                }
+
+                // Reload posts listing in the background
+                loadPosts(true);
+            } catch (err) {
+                alert('保存文章失败: ' + err.message);
+            }
+        });
+
+        loadPosts(true);
+    </script>
+</body>
+</html>
