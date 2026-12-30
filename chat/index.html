@@ -2174,6 +2174,63 @@
     background: rgba(226, 75, 74, 0.45);
 }
 
+/* ---------- 四渠道推送 ---------- */
+.notify-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.notify-channel {
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.notify-channel-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.notify-channel-head .notify-state {
+    margin-left: auto;
+}
+
+.notify-channel-body {
+    display: none;
+    margin-top: 8px;
+}
+
+.notify-channel.open .notify-channel-body {
+    display: block;
+}
+
+.notify-switch {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.notify-switch input {
+    width: 17px;
+    height: 17px;
+    accent-color: #e75480;
+}
+
+
 /* ---------- 图片消息 ---------- */
 .chat-img-btn {
     flex: none;
@@ -2879,7 +2936,7 @@
     <div class="auth-modal chat-modal" id="notifyModal" aria-hidden="true">
         <div class="auth-card">
             <h2>新消息提醒</h2>
-            <p class="field-hint">不用一直开着网页也能知道有新消息。两条通道可以同时开。</p>
+            <p class="field-hint">不用一直开着网页也能知道有新消息。浏览器通知和推送渠道可以同时开。</p>
 
             <div class="notify-block">
                 <div class="notify-head">浏览器通知 <span class="notify-state" id="pushState">检测中…</span></div>
@@ -2892,23 +2949,74 @@
             </div>
 
             <div class="notify-block">
-                <div class="notify-head">QQ 提醒 <span class="notify-state" id="qqBindState">未绑定</span></div>
-                <div class="field-hint">填一次就全站生效：群里和私聊有人发消息，机器人会用 QQ 私聊提醒你。</div>
-                <div class="qq-add">
-                    <button class="qq-add-thumb" type="button" id="qqQrOpen" title="点击放大二维码">
-                        <img src="/assets/qq-bot-qr.webp" alt="机器人二维码">
-                    </button>
-                    <div class="qq-add-text">
-                        <div class="qq-add-title">QQ 二维码扫描添加 bot</div>
-                        <div class="field-hint">用手机 QQ 扫左边的码，把机器人加成好友并点通过。</div>
-                        <div class="qq-add-uin">机器人 QQ <b>3327730431</b> · 昵称「推送大王」</div>
+                <div class="notify-head">推送渠道</div>
+                <div class="field-hint">填一次就全站生效：群里和私聊有人发消息，推到你绑定的渠道。钥匙只存服务器，页面上只显示尾号；输入框留空表示不改已存的钥匙。</div>
+                <div class="notify-channels">
+                <div class="notify-channel" id="notifyChannel-bark">
+                    <div class="notify-channel-head" data-channel="bark">
+                        <span>Bark（iOS）</span>
+                        <span class="notify-state off" id="notifyState-bark">未绑定</span>
+                    </div>
+                    <div class="notify-channel-body">
+                        <div class="field-hint">iPhone 装 Bark App，打开就能看到一串 key，填进来即可。</div>
+                    <label for="notify-bark-key">Bark Key</label>
+                    <input id="notify-bark-key" class="chat-input" type="text" autocomplete="off" placeholder="App 里显示的那串 key">
+                        <div class="btn-row" style="margin-top:8px; align-items:center;">
+                            <button class="btn-sm primary" type="button" data-notify-save="bark">保存</button>
+                            <button class="btn-sm" type="button" data-notify-test="bark">发条测试</button>
+                            <label class="notify-switch"><input type="checkbox" id="notifyEnabled-bark" checked>启用</label>
+                        </div>
                     </div>
                 </div>
-                <label for="myQQGlobal">我的 QQ 号</label>
-                <input id="myQQGlobal" class="chat-input" type="text" inputmode="numeric" placeholder="留空表示不接收">
-                <div class="btn-row" style="margin-top:8px;">
-                    <button class="btn-sm primary" type="button" id="saveGlobalQQ">保存</button>
-                    <button class="btn-sm" type="button" id="qqTest">发条测试</button>
+                <div class="notify-channel" id="notifyChannel-ntfy">
+                    <div class="notify-channel-head" data-channel="ntfy">
+                        <span>ntfy（iOS / Android）</span>
+                        <span class="notify-state off" id="notifyState-ntfy">未绑定</span>
+                    </div>
+                    <div class="notify-channel-body">
+                        <div class="field-hint">装 ntfy App，订阅一个自己取的 topic（取长一点），把 topic 填进来。</div>
+                    <label for="notify-ntfy-topic">Topic</label>
+                    <input id="notify-ntfy-topic" class="chat-input" type="text" autocomplete="off" placeholder="你在 App 里订阅的 topic">
+                        <div class="btn-row" style="margin-top:8px; align-items:center;">
+                            <button class="btn-sm primary" type="button" data-notify-save="ntfy">保存</button>
+                            <button class="btn-sm" type="button" data-notify-test="ntfy">发条测试</button>
+                            <label class="notify-switch"><input type="checkbox" id="notifyEnabled-ntfy" checked>启用</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="notify-channel" id="notifyChannel-telegram">
+                    <div class="notify-channel-head" data-channel="telegram">
+                        <span>Telegram Bot</span>
+                        <span class="notify-state off" id="notifyState-telegram">未绑定</span>
+                    </div>
+                    <div class="notify-channel-body">
+                        <div class="field-hint">点下面按钮打开 Telegram，在机器人里点 Start 就绑好了，不用填任何钥匙。</div>
+                        <div class="btn-row" style="margin-top:8px; align-items:center;">
+                            <button class="btn-sm primary" type="button" id="notifyTgBind">打开 Telegram 授权</button>
+                            <button class="btn-sm" type="button" data-notify-test="telegram">发条测试</button>
+                            <button class="btn-sm" type="button" id="notifyTgUnbind">解绑</button>
+                            <label class="notify-switch"><input type="checkbox" id="notifyEnabled-telegram" checked>启用</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="notify-channel" id="notifyChannel-feishu">
+                    <div class="notify-channel-head" data-channel="feishu">
+                        <span>飞书群机器人</span>
+                        <span class="notify-state off" id="notifyState-feishu">未绑定</span>
+                    </div>
+                    <div class="notify-channel-body">
+                        <div class="field-hint">飞书群设置里添加自定义机器人，把 webhook 地址填进来；开了签名校验再填密钥。</div>
+                    <label for="notify-feishu-webhookUrl">Webhook 地址</label>
+                    <input id="notify-feishu-webhookUrl" class="chat-input" type="text" autocomplete="off" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/…">
+                    <label for="notify-feishu-secret">签名密钥（可选）</label>
+                    <input id="notify-feishu-secret" class="chat-input" type="text" autocomplete="off" placeholder="没开签名就留空">
+                        <div class="btn-row" style="margin-top:8px; align-items:center;">
+                            <button class="btn-sm primary" type="button" data-notify-save="feishu">保存</button>
+                            <button class="btn-sm" type="button" data-notify-test="feishu">发条测试</button>
+                            <label class="notify-switch"><input type="checkbox" id="notifyEnabled-feishu" checked>启用</label>
+                        </div>
+                    </div>
+                </div>
                 </div>
             </div>
 
@@ -5452,33 +5560,98 @@
         }
     }
 
-    function refreshQQBind() {
-        var el = $('qqBindState');
-        if (!el) return;
-        var bound = Boolean(state.me && (state.me.qqBound || state.me.qq));
-        el.textContent = bound ? '已绑定' : '未绑定';
-        el.className = 'notify-state ' + (bound ? 'on' : 'off');
+    var NOTIFY_CHANNELS = {
+        bark: ['key'],
+        ntfy: ['topic'],
+        telegram: [],
+        feishu: ['webhookUrl', 'secret']
+    };
+    var notifyState = {};
+
+    function renderNotifyChannels() {
+        Object.keys(NOTIFY_CHANNELS).forEach(function (ch) {
+            var st = notifyState[ch] || {};
+            var badge = $('notifyState-' + ch);
+            if (badge) {
+                badge.textContent = st.bound ? (st.enabled ? '已绑定' : '已绑定 · 已停用') : '未绑定';
+                badge.className = 'notify-state ' + (st.bound && st.enabled ? 'on' : 'off');
+            }
+            var sw = $('notifyEnabled-' + ch);
+            if (sw) sw.checked = st.enabled !== false;
+            NOTIFY_CHANNELS[ch].forEach(function (f) {
+                var input = $('notify-' + ch + '-' + f);
+                if (input && st.config && st.config[f]) input.placeholder = '已保存 ' + st.config[f] + '（留空不改）';
+            });
+        });
     }
 
-    async function saveGlobalQQ() {
+    async function refreshNotifyChannels() {
+        try {
+            var r = await capi('/chat/me/notify');
+            notifyState = (r && r.channels) || {};
+        } catch (e) {
+            notifyState = {};
+        }
+        renderNotifyChannels();
+    }
+
+    async function saveNotifyChannel(ch) {
         if (!state.me) return openLogin('登录后才能绑定');
         try {
-            var v = ($('myQQGlobal').value || '').trim();
-            var r = await capi('/chat/me/qq', { method: 'POST', body: { qq: v } });
-            state.me.qq = r.qq;
-            state.me.qqBound = Boolean(r.qq);
-            refreshQQBind();
-            setNotifyMsg(r.qq ? '已绑定 QQ ' + r.qq + '，有人在群里或私聊发消息会提醒你' : '已取消 QQ 提醒');
+            var config = {};
+            NOTIFY_CHANNELS[ch].forEach(function (f) {
+                var input = $('notify-' + ch + '-' + f);
+                config[f] = input ? input.value.trim() : '';
+            });
+            var sw = $('notifyEnabled-' + ch);
+            var r = await capi('/chat/me/notify', {
+                method: 'POST',
+                body: { channel: ch, enabled: sw ? sw.checked : true, config: config }
+            });
+            notifyState = (r && r.channels) || notifyState;
+            NOTIFY_CHANNELS[ch].forEach(function (f) {
+                var input = $('notify-' + ch + '-' + f);
+                if (input) input.value = '';
+            });
+            renderNotifyChannels();
+            setNotifyMsg('已保存，有人在群里或私聊发消息会推到这个渠道');
         } catch (e) {
             setNotifyMsg(e.message, true);
         }
     }
 
-    async function testQQ() {
+    async function testNotifyChannel(ch) {
         if (!state.me) return openLogin('登录后才能测试');
         try {
-            var r = await capi('/chat/me/qq/test', { method: 'POST', body: {} });
-            setNotifyMsg(r.sent ? '已发送，去 QQ 看看有没有收到' : '没有发出去：' + (r.reason || '未知原因'));
+            await capi('/chat/me/notify/test', { method: 'POST', body: { channel: ch } });
+            setNotifyMsg('已发送，去看看有没有收到');
+        } catch (e) {
+            setNotifyMsg(e.message, true);
+        }
+    }
+
+    async function bindTelegram() {
+        if (!state.me) return openLogin('登录后才能绑定');
+        try {
+            var r = await capi('/chat/me/notify/telegram/bind-code', { method: 'POST', body: {} });
+            if (r && r.url) window.open(r.url, '_blank');
+            setNotifyMsg('已打开 Telegram，点 Start 完成绑定，回来刷新一下状态');
+            setTimeout(refreshNotifyChannels, 8000);
+        } catch (e) {
+            setNotifyMsg(e.message, true);
+        }
+    }
+
+    async function unbindTelegram() {
+        if (!state.me) return openLogin('登录后才能解绑');
+        try {
+            var r = await capi('/chat/me/notify', {
+                method: 'POST',
+                body: { channel: 'telegram', enabled: false, clear: true, config: {} }
+            });
+            notifyState = (r && r.channels) || notifyState;
+            renderNotifyChannels();
+            setNotifyMsg('Telegram 已解绑');
         } catch (e) {
             setNotifyMsg(e.message, true);
         }
@@ -5794,16 +5967,31 @@
         $('notifyBtn').onclick = function () {
             if (!state.me) return openLogin('登录后才能设置提醒');
             setNotifyMsg('');
-            $('myQQGlobal').value = (state.me && state.me.qq) || '';
-            refreshQQBind();
             openModal($('notifyModal'));
+            refreshNotifyChannels();
             refreshPushState();
         };
         $('pushEnable').onclick = enablePush;
         $('pushDisable').onclick = disablePush;
         $('pushTest').onclick = testPush;
-        $('saveGlobalQQ').onclick = saveGlobalQQ;
-        $('qqTest').onclick = testQQ;
+        document.querySelectorAll('[data-notify-save]').forEach(function (btn) {
+            btn.onclick = function () { saveNotifyChannel(btn.getAttribute('data-notify-save')); };
+        });
+        document.querySelectorAll('[data-notify-test]').forEach(function (btn) {
+            btn.onclick = function () { testNotifyChannel(btn.getAttribute('data-notify-test')); };
+        });
+        var tgBind = $('notifyTgBind');
+        if (tgBind) tgBind.onclick = bindTelegram;
+        var tgUnbind = $('notifyTgUnbind');
+        if (tgUnbind) tgUnbind.onclick = unbindTelegram;
+        document.querySelectorAll('.notify-channel-head').forEach(function (head) {
+            head.onclick = function () {
+                var card = head.parentElement;
+                var wasOpen = card.classList.contains('open');
+                document.querySelectorAll('.notify-channel.open').forEach(function (el) { el.classList.remove('open'); });
+                if (!wasOpen) card.classList.add('open');
+            };
+        });
 
         // 扫码加机器人：缩略图点开看大图，手机上对不准时很方便
         if ($('qqQrOpen')) $('qqQrOpen').onclick = function () { openModal($('qqQrModal')); };
