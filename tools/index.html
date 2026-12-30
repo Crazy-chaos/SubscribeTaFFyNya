@@ -38,7 +38,7 @@
         });
     </script>
     <link rel="stylesheet" href="/assets/apple.css?v=profile-2">
-    <link rel="stylesheet" href="/tools/tools.css">
+    <link rel="stylesheet" href="/tools/tools.css?v=detail-1">
 </head>
 <body>
 
@@ -201,10 +201,16 @@
                 <h1>小工具</h1>
                 <p>在线工具、软件客户端和教程配套资源。</p>
             </div>
+            <button id="backToListBtn" type="button" aria-label="返回小工具列表">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+                小工具列表
+            </button>
             <div class="catalog-actions"></div>
             <div class="admin-controls" id="toolAdminControls" hidden>
                 <button class="btn btn-primary" id="addToolBtn" type="button">添加新资源</button>
                 <button class="btn" id="manageMetaBtn" type="button" hidden>分类与标签管理</button>
+                <button class="btn" type="button" id="editToolBtn" hidden>编辑资源</button>
+                <button class="btn" type="button" id="deleteToolBtn" hidden>删除资源</button>
             </div>
             <form class="search-wrapper" role="search" id="toolSearch">
                 <input id="searchInput" type="search" aria-label="搜索资源标题、描述或标签"
@@ -256,59 +262,98 @@
             </nav>
         </section>
 
-        <!-- 详情容器 -->
-        <div class="detail-view panel" id="detailView" hidden>
-            <div class="back-row">
-                <button class="btn" id="backToListBtn">返回资源列表</button>
-                <button class="btn" hidden id="editToolBtn">编辑资源</button>
-                <button class="btn" hidden id="deleteToolBtn">删除资源</button>
-            </div>
-
-            <div class="detail-header">
-                <img class="detail-cover" id="detailCover" alt="">
-                <div class="detail-info">
-                    <div id="detailBadges" class="card-badges"></div>
-                    <h2 class="detail-title" id="detailTitle" tabindex="-1">工具标题</h2>
-                    <div class="detail-meta-row">
-                        <span id="detailCategory">分类</span>
-                        <span>浏览量: <strong id="detailViews">0</strong></span>
-                        <span>下载/访问量: <strong id="detailDownloads">0</strong></span>
-                        <span id="detailPublishDate">发布日期</span>
-                        <span id="detailCreator">发布人: -</span>
-                    </div>
-                    <div class="detail-desc" id="detailDescription">描述文字</div>
-                    <div id="detailActionBox">
-                        <!-- 按钮触发盒子 -->
-                    </div>
+        <article class="detail-view" id="detailView" aria-labelledby="detailTitle" hidden>
+            <header class="detail-header">
+                <div class="detail-art">
+                    <img id="detailCover" alt="">
                 </div>
-            </div>
+                <div class="detail-identity">
+                    <div class="detail-labels">
+                        <span id="detailCategory"></span>
+                        <span id="detailVisibility"></span>
+                        <span id="detailStatus" hidden></span>
+                    </div>
+                    <h1 id="detailTitle" aria-live="polite"></h1>
+                    <p id="detailProblem" hidden></p>
+                    <p class="detail-author">
+                        <span class="sr-only">发布人</span>
+                        <span id="detailCreator"></span>
+                        <span id="detailEmail"></span>
+                    </p>
+                </div>
+                <div id="detailActionBox"></div>
+            </header>
 
-            <!-- 独立 HTML 网页容器 -->
-            <div id="htmlPreviewBox" hidden>
+            <dl class="detail-facts">
+                <div id="detailVersion" hidden>
+                    <dt>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+                        </svg>
+                        当前版本
+                    </dt>
+                    <dd id="softwareVersion"></dd>
+                </div>
                 <div>
-                    <span>网页工具预览</span>
-                    <a class="btn" id="fullScreenBtn" href="" target="_blank" rel="noopener noreferrer">全屏打开</a>
+                    <dt>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>
+                        </svg>
+                        发布日期
+                    </dt>
+                    <dd id="detailPublishDate"></dd>
                 </div>
-                <div class="iframe-container">
-                    <iframe title="网页工具预览" id="htmlIframe" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+                <div>
+                    <dt>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        浏览量
+                    </dt>
+                    <dd id="detailViews"></dd>
                 </div>
-            </div>
+                <div>
+                    <dt>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path id="detailCountIcon"/>
+                        </svg>
+                        <span id="detailCountLabel"></span>
+                    </dt>
+                    <dd id="detailDownloads"></dd>
+                </div>
+            </dl>
 
-            <!-- 软件详情盒子 -->
-            <div class="software-box" id="softwareDetailBox" hidden>
-                <h3>当前版本：<span id="softwareVersion">v1.0.0</span></h3>
-                <strong>更新日志：</strong>
-                <pre class="changelog-box" id="softwareChangelog"></pre>
-            </div>
-
-            <!-- 联动博客推荐 -->
-            <div class="related-section" id="relatedBlogsSection" hidden>
-                <h3>相关教程</h3>
-                <div class="related-blogs-grid" id="relatedBlogsGrid">
-                    <!-- 博客推荐 -->
+            <section id="htmlPreviewBox" class="detail-section" aria-labelledby="previewTitle" hidden>
+                <div class="detail-section-heading">
+                    <h2 id="previewTitle">网页工具预览</h2>
+                    <a id="fullScreenBtn" class="detail-link" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+                        </svg>
+                        全屏打开
+                    </a>
                 </div>
-            </div>
-        </div>
+                <iframe title="网页工具预览" id="htmlIframe" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+            </section>
+
+            <section class="detail-section detail-intro">
+                <div class="detail-section-heading">
+                    <h2>工具介绍</h2>
+                    <ul id="detailTags" aria-label="标签" hidden></ul>
+                </div>
+                <div id="detailDescription"></div>
+            </section>
+
+            <section class="detail-section" id="relatedBlogsSection" aria-labelledby="relatedTitle" hidden>
+                <h2 id="relatedTitle">相关教程</h2>
+                <div id="relatedBlogsGrid"></div>
+            </section>
+
+            <section class="detail-section" id="softwareDetailBox" aria-labelledby="changelogTitle" hidden>
+                <h2 id="changelogTitle">更新日志</h2>
+                <div id="softwareChangelog"></div>
+            </section>
+        </article>
     </main>
 
     <!-- 添加/编辑工具 模态框 -->
@@ -461,8 +506,8 @@
     <div class="toast-container" id="toastContainer" role="status"></div>
     <script src="/assets/profile-popover.js"></script>
     <script src="/tools/app.js"></script>
+    <script src="/tools/detail.js?v=detail-1"></script>
     <script src="/tools/manager.js"></script>
-    <script src="/tools/detail.js"></script>
     <script src="/tools/list.js"></script>
 </body>
 </html>

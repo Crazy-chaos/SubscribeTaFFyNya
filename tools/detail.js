@@ -1,192 +1,231 @@
-// 详情视图节点
+// The modern detail view shares routes and authentication with the catalog.
 const backToListBtn = document.getElementById('backToListBtn');
 const editToolBtn = document.getElementById('editToolBtn');
 const deleteToolBtn = document.getElementById('deleteToolBtn');
+const detailView = document.getElementById('detailView');
 const detailCover = document.getElementById('detailCover');
-const detailBadges = document.getElementById('detailBadges');
 const detailTitle = document.getElementById('detailTitle');
-const detailCategory = document.getElementById('detailCategory');
-const detailViews = document.getElementById('detailViews');
+const detailProblem = document.getElementById('detailProblem');
+const detailTags = document.getElementById('detailTags');
 const detailDownloads = document.getElementById('detailDownloads');
-const detailPublishDate = document.getElementById('detailPublishDate');
-const detailCreator = document.getElementById('detailCreator');
 const detailDescription = document.getElementById('detailDescription');
 const detailActionBox = document.getElementById('detailActionBox');
 const htmlPreviewBox = document.getElementById('htmlPreviewBox');
 const htmlIframe = document.getElementById('htmlIframe');
 const fullScreenBtn = document.getElementById('fullScreenBtn');
 const softwareDetailBox = document.getElementById('softwareDetailBox');
-const softwareVersion = document.getElementById('softwareVersion');
 const softwareChangelog = document.getElementById('softwareChangelog');
 const relatedBlogsSection = document.getElementById('relatedBlogsSection');
 const relatedBlogsGrid = document.getElementById('relatedBlogsGrid');
 
-// Keep tool actions in this document when navigating from the modern catalog.
-const detailView = document.getElementById('detailView');
+const catalogTitle = document.title;
+const downloadPath = 'M12 3v12m-5-5 5 5 5-5M4 15v3q0 2 2 2h12q2 0 2-2v-3';
+const externalPath = 'M14 4h6v6m0-6L9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5';
+const fallbackCover = '/123/emoji_1.webp';
 let activeTool = null;
 let detailRequest = 0;
 
 function clearDetail() {
     detailRequest++;
     activeTool = null;
+    document.title = catalogTitle;
     detailView.hidden = true;
     editToolBtn.hidden = deleteToolBtn.hidden = true;
-    detailCover.removeAttribute('src');
-    for (const node of [detailBadges, detailActionBox, detailTitle, detailDescription,
-        detailCategory, detailViews, detailDownloads, detailPublishDate, detailCreator,
-        softwareVersion, softwareChangelog, relatedBlogsGrid]) node.replaceChildren();
-    htmlPreviewBox.hidden = softwareDetailBox.hidden = relatedBlogsSection.hidden = true;
+    detailProblem.hidden = htmlPreviewBox.hidden = softwareDetailBox.hidden = relatedBlogsSection.hidden = true;
     htmlIframe.removeAttribute('src');
+    htmlIframe.title = '网页工具预览';
     fullScreenBtn.removeAttribute('href');
+    detailCover.removeAttribute('src');
+    detailView.removeAttribute('data-art');
+    for (const node of detailView.querySelectorAll('.detail-labels span, .detail-facts dd, #detailCreator, #detailEmail')) {
+        node.textContent = '';
+    }
+    for (const node of [detailActionBox, detailTitle, detailProblem, detailDescription, detailTags,
+        softwareChangelog, relatedBlogsGrid]) node.replaceChildren();
 }
 
 async function loadDetail(slug) {
+    // Keep keyboard focus in the new view without taking it on direct page loads.
+    const moveFocus = listView.contains(document.activeElement) || detailView.contains(document.activeElement);
     clearDetail();
     const request = detailRequest;
     listView.hidden = true;
     root.classList.add('tool-open');
+    detailView.dataset.state = 'loading';
     detailView.hidden = false;
     detailTitle.textContent = '正在加载…';
-    detailViews.closest('.detail-meta-row').hidden = true;
-    detailCover.src = '/123/emoji_1.webp';
-    backToListBtn.focus({ preventScroll: true });
+    if (moveFocus) backToListBtn.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     try {
         const tool = await apiFetch(`/tools/${encodeURIComponent(slug)}`);
         if (request !== detailRequest) return;
-        activeTool = tool;
         renderDetail(tool);
+        activeTool = tool;
+        detailView.dataset.state = 'ready';
+        document.title = `${tool.title} · ${catalogTitle}`;
     } catch (error) {
         if (request !== detailRequest) return;
+        detailView.dataset.state = 'error';
+        detailProblem.hidden = false;
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'btn btn-primary';
         if (handleProtectedToolError(error)) {
             const denied = getAuthErrorStatus(error) === 403 && currentUser;
             detailTitle.textContent = denied ? '权限不足' : '需要登录';
-            detailDescription.textContent = denied ? PERMISSION_DENIED_MESSAGE : LOGIN_REQUIRED_MESSAGE;
-            if (!denied) {
-                const login = document.createElement('button');
-                login.type = 'button';
-                login.className = 'btn btn-primary tool-login-btn';
-                login.textContent = '登录';
-                detailActionBox.append(login);
-            }
-            return;
+            detailProblem.textContent = denied ? PERMISSION_DENIED_MESSAGE : LOGIN_REQUIRED_MESSAGE;
+            if (denied) return;
+            action.classList.add('tool-login-btn');
+            action.textContent = '登录';
+        } else {
+            const missing = error.status === 404;
+            detailTitle.textContent = missing ? '找不到这个工具' : '工具加载失败';
+            detailProblem.textContent = missing ? '工具可能已下架，请返回列表查看其他工具。'
+                : '请检查网络连接，或稍后重试。';
+            if (missing) return;
+            action.textContent = '重新加载';
+            action.addEventListener('click', () => loadDetail(slug));
         }
-        detailTitle.textContent = '载入失败';
-        detailDescription.textContent = error.message || '找不到该资源或您没有足够的权限查看。';
+        detailActionBox.replaceChildren(action);
     }
 }
 
+detailCover.addEventListener('load', () => {
+    const ratio = detailCover.naturalWidth / detailCover.naturalHeight;
+    detailView.dataset.art = ratio >= 1.45 ? 'banner' : ratio >= .9 && ratio <= 1.1 ? 'icon' : 'image';
+});
 detailCover.addEventListener('error', () => {
-    if (!detailCover.src.endsWith('/123/emoji_1.webp')) detailCover.src = '/123/emoji_1.webp';
+    if (detailCover.hasAttribute('src') && !detailCover.src.endsWith(fallbackCover)) detailCover.src = fallbackCover;
 });
 
-function renderDetail(tool) {
-    detailTitle.textContent = tool.title;
-    detailViews.closest('.detail-meta-row').hidden = false;
-    detailDescription.textContent = (tool.description || '无详细介绍。').replace(/\\n/g, '\n');
-    detailCover.src = tool.coverUrl || '/123/emoji_1.webp';
-    detailCategory.textContent = `分类: ${tool.category ? tool.category.name : '未分类'}`;
-    detailViews.textContent = tool.viewCount;
-    detailDownloads.textContent = tool.downloadCount;
+function detailIcon(path) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const shape = document.createElementNS(ns, 'path');
+    shape.setAttribute('d', path);
+    svg.append(shape);
+    return svg;
+}
 
-    const date = new Date(tool.createdAt);
-    detailPublishDate.textContent = isNaN(date.getTime()) ? '未知日期' : `发布时间: ${date.toLocaleDateString()}`;
-
-    if (tool.creator && tool.creator.email) {
-        detailCreator.textContent = `发布人: ${tool.creator.nickname || tool.creator.email.split('@')[0]} (${tool.creator.email})`;
-    } else if (tool.createdBy) {
-        detailCreator.textContent = `发布人: ${tool.createdBy}`;
-    } else {
-        detailCreator.textContent = `发布人: 未知`;
-    }
-
-    function badge(text) {
-        const span = document.createElement('span');
-        span.className = 'badge';
-        span.textContent = text;
-        detailBadges.append(span);
-    }
-    badge(visibilityLabel(tool, true));
-    if (statusLabel(tool)) badge(statusLabel(tool));
-    for (const tag of tool.tags || []) badge('# ' + tag);
-
-    // 根据资源类型渲染操作栏
+function renderToolAction(tool) {
+    const external = tool.type === 'html' || tool.type === 'link';
+    const path = external ? externalPath : downloadPath;
     const downloadApiUrl = `${API_BASE}/tools/${tool.id}/download`;
-    detailActionBox.innerHTML = '';
-
+    document.getElementById('detailCountIcon').setAttribute('d', path);
+    document.getElementById('detailCountLabel').textContent = external ? '访问量' : '下载量';
     if (tool.type === 'html') {
         htmlPreviewBox.hidden = false;
+        htmlIframe.title = tool.title + ' · 网页工具预览';
         htmlIframe.src = downloadApiUrl;
         fullScreenBtn.href = downloadApiUrl;
         markProtectedToolElement(fullScreenBtn, tool);
+    }
 
-        const openBtn = document.createElement('a');
-        openBtn.className = 'btn btn-primary';
-        openBtn.href = downloadApiUrl;
-        openBtn.target = '_blank';
-        openBtn.rel = 'noopener noreferrer';
-        openBtn.textContent = '新窗口中打开网页工具';
-        markProtectedToolElement(openBtn, tool);
-        detailActionBox.appendChild(openBtn);
-    } else if (tool.type === 'software') {
-        softwareDetailBox.hidden = false;
-        softwareVersion.textContent = tool.version || 'v1.0.0';
-        softwareChangelog.textContent = tool.changelog || '无更新日志。';
-
-        if (tool.status !== 'archived') {
-            const downloadBtn = document.createElement('a');
-            downloadBtn.className = 'btn btn-primary';
-            downloadBtn.href = downloadApiUrl;
-            downloadBtn.textContent = `下载客户端 (${tool.version || '最新版'})`;
-            markProtectedToolElement(downloadBtn, tool);
-            downloadBtn.addEventListener('click', () => {
-                if (activeTool === tool) detailDownloads.textContent = Number(detailDownloads.textContent) + 1;
-            });
-            detailActionBox.appendChild(downloadBtn);
-        }
-    } else if (tool.type === 'file') {
-        if (tool.status !== 'archived') {
-            const downloadBtn = document.createElement('a');
-            downloadBtn.className = 'btn btn-primary';
-            downloadBtn.href = downloadApiUrl;
-            downloadBtn.textContent = '立即下载资源文件';
-            markProtectedToolElement(downloadBtn, tool);
-            downloadBtn.addEventListener('click', () => {
-                if (activeTool === tool) detailDownloads.textContent = Number(detailDownloads.textContent) + 1;
-            });
-            detailActionBox.appendChild(downloadBtn);
-        }
-    } else if (tool.type === 'link') {
-        const jumpBtn = document.createElement('a');
-        jumpBtn.className = 'btn btn-primary';
-        jumpBtn.href = downloadApiUrl;
-        jumpBtn.target = '_blank';
-        jumpBtn.rel = 'noopener noreferrer';
-        jumpBtn.textContent = '立即访问外部链接';
-        markProtectedToolElement(jumpBtn, tool);
-        jumpBtn.addEventListener('click', () => {
+    const labels = { html: '在新窗口打开', software: '下载客户端', file: '下载资源文件', link: '访问外部链接' };
+    if (!external && tool.status === 'archived') {
+        detailActionBox.textContent = '已归档，暂不提供下载';
+        return;
+    }
+    if (!labels[tool.type]) return;
+    const action = document.createElement('a');
+    action.className = 'btn btn-primary';
+    action.href = downloadApiUrl;
+    action.append(detailIcon(path), labels[tool.type]);
+    if (external) {
+        action.target = '_blank';
+        action.rel = 'noopener noreferrer';
+    }
+    markProtectedToolElement(action, tool);
+    if (tool.type !== 'html') {
+        action.addEventListener('click', () => {
             if (activeTool === tool) detailDownloads.textContent = Number(detailDownloads.textContent) + 1;
         });
-        detailActionBox.appendChild(jumpBtn);
     }
+    detailActionBox.append(action);
+}
 
-    // 联动相关博客推荐
-    if (tool.relatedBlogs && tool.relatedBlogs.length) {
-        relatedBlogsSection.hidden = false;
-        relatedBlogsGrid.innerHTML = '';
-        tool.relatedBlogs.forEach(blog => {
-            const card = document.createElement('a');
-            card.className = 'blog-link-card';
-            card.href = `/blog/?post=${encodeURIComponent(blog.slug)}`;
-            card.textContent = blog.title;
-            const action = document.createElement('span');
-            action.textContent = '阅读教程';
-            card.append(action);
-            relatedBlogsGrid.appendChild(card);
-        });
+function renderTutorials(blogs) {
+    relatedBlogsSection.hidden = !blogs?.length;
+    for (const blog of blogs || []) {
+        const link = document.createElement('a');
+        link.className = 'blog-link-card';
+        link.href = `/blog/?post=${encodeURIComponent(blog.slug)}`;
+        const title = document.createElement('span');
+        title.textContent = blog.title;
+        link.append(detailIcon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'), title,
+            detailIcon('m9 5 7 7-7 7'));
+        relatedBlogsGrid.append(link);
     }
+}
 
-    // 控制编辑与删除按钮的可见性（有 tools:manage / * 权限的管理员，或者有 tools:manage_own 且为发布者的作者）
+// Logs are plain text. Recognize simple headings and dash lists without accepting HTML.
+function renderChangelog(value) {
+    const lines = (value || '暂无更新日志。').replace(/\\n/g, '\n').trim().split(/\r?\n/);
+    const bullet = /^[-*] +/;
+    let group;
+    lines.forEach((line, i) => {
+        if (bullet.test(line)) {
+            if (group?.tagName !== 'UL') {
+                group = document.createElement('ul');
+                softwareChangelog.append(group);
+            }
+            const entry = document.createElement('li');
+            entry.textContent = line.replace(bullet, '');
+            group.append(entry);
+        } else if (!line.trim()) {
+            group = null;
+        } else if (!group && bullet.test(lines[i + 1])) {
+            const heading = document.createElement('h3');
+            heading.textContent = line;
+            softwareChangelog.append(heading);
+        } else {
+            if (group?.tagName !== 'P') {
+                group = document.createElement('p');
+                softwareChangelog.append(group);
+            }
+            group.append((group.childNodes.length ? '\n' : '') + line);
+        }
+    });
+}
+
+function renderDetail(tool) {
+    detailTitle.textContent = tool.title;
+    detailCover.src = tool.coverUrl || fallbackCover;
+    document.getElementById('detailCategory').textContent = tool.category?.name || '未分类';
+    document.getElementById('detailVisibility').textContent = visibilityLabel(tool, true);
+    const status = document.getElementById('detailStatus');
+    status.textContent = statusLabel(tool);
+    status.hidden = !status.textContent;
+    const email = tool.creator?.email || tool.createdBy || '';
+    const author = tool.creator?.nickname || email.split('@')[0] || '未知作者';
+    document.getElementById('detailCreator').textContent = author;
+    document.getElementById('detailEmail').textContent = email === author ? '' : email;
+
+    const date = new Date(tool.createdAt ?? NaN);
+    document.getElementById('detailPublishDate').textContent = isNaN(date.getTime()) ? '未知日期'
+        : date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    document.getElementById('detailViews').textContent = tool.viewCount ?? 0;
+    detailDownloads.textContent = tool.downloadCount ?? 0;
+    document.getElementById('detailVersion').hidden = !tool.version && tool.type !== 'software';
+    document.getElementById('softwareVersion').textContent = tool.version || '未标注';
+
+    detailDescription.textContent = (tool.description || '暂无详细介绍。').replace(/\\n/g, '\n');
+    detailTags.hidden = !tool.tags?.length;
+    for (const tag of tool.tags || []) {
+        const label = document.createElement('li');
+        label.textContent = '#' + tag;
+        detailTags.append(label);
+    }
+    if (tool.type === 'software') {
+        softwareDetailBox.hidden = false;
+        renderChangelog(tool.changelog);
+    }
+    renderTutorials(tool.relatedBlogs);
+    renderToolAction(tool);
+
     const isAuthor = tool.createdBy && tool.createdBy === currentUser?.email;
     editToolBtn.hidden = deleteToolBtn.hidden = !(canManageAllTools() || (hasPermission('tools:manage_own') && isAuthor));
 }
