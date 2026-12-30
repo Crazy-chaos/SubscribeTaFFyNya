@@ -1369,11 +1369,11 @@
         await loadConversations();
         if (!state.activeId) renderMessages();
         if (state.me) {
-            if (!previous) document.querySelector('[data-tab="mine"]').click();
+            if (!previous) selectChatTab('mine');
             if (state.activeId && $('chatApp').classList.contains('mobile-chat')) await openConversation(state.activeId);
             connectStream();
         } else {
-            document.querySelector('[data-tab="discover"]').click();
+            selectChatTab('discover');
         }
     }
 
@@ -2215,6 +2215,20 @@
         }
     }
 
+    // Initial auth can finish while the user is hovering a profile card.
+    // Change the selected tab without dispatching an unrelated document click.
+    function selectChatTab(name) {
+        document.querySelectorAll('.chat-tab').forEach(function (tab) {
+            var selected = tab.dataset.tab === name;
+            tab.classList.toggle('active', selected);
+            tab.setAttribute('aria-pressed', selected);
+        });
+        var mine = name === 'mine';
+        $('minePane').classList.toggle('hidden', !mine);
+        $('discoverPane').classList.toggle('hidden', mine);
+        if (!mine) loadDiscover();
+    }
+
     function wireBase() {
         document.addEventListener('error', function (event) {
             var img = event.target;
@@ -2247,16 +2261,7 @@
         $('convSearch').oninput = renderConvList;
 
         document.querySelectorAll('.chat-tab').forEach(function (tab) {
-            tab.onclick = function () {
-                document.querySelectorAll('.chat-tab').forEach(function (t) {
-                    t.classList.toggle('active', t === tab);
-                    t.setAttribute('aria-pressed', t === tab);
-                });
-                var mine = tab.getAttribute('data-tab') === 'mine';
-                $('minePane').classList.toggle('hidden', !mine);
-                $('discoverPane').classList.toggle('hidden', mine);
-                if (!mine) loadDiscover();
-            };
+            tab.onclick = function () { selectChatTab(tab.dataset.tab); };
         });
 
         $('chatMsgs').addEventListener('click', function (ev) {
@@ -2405,7 +2410,7 @@
             if (currentUser) refreshChat();
             else {
                 clearChatSession();
-                document.querySelector('[data-tab="discover"]').click();
+                selectChatTab('discover');
             }
         });
     }
