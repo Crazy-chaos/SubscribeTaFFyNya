@@ -10,10 +10,13 @@ const resultInfo = document.getElementById('resultInfo');
 const listStatus = document.getElementById('listStatus');
 const listError = document.getElementById('listError');
 const PAGE_SIZE = 10;
-const categories = new Set();
+// Keep navigation stable even when the first page lacks a category.
+const PRIMARY_TAGS = ['视频', '工具', '教程', '文章'];
+const categories = new Set(['路由器', '投资理财']);
 const tags = new Set();
 let currentQuery = '';
 let currentTag = '';
+let filterKey = 'tag';
 let nextPage = 1;
 let loaded = 0;
 let pending;
@@ -88,9 +91,8 @@ function renderTags() {
         button.textContent = tag || '全部';
         return button;
     };
-    const primary = [...categories].slice(0, 4);
-    const extra = [...new Set([...categories, ...tags])].filter(name => !primary.includes(name));
-    tagCloud.replaceChildren(...['', ...primary].map(buttonFor));
+    const extra = [...new Set([...categories, ...tags])].filter(name => !PRIMARY_TAGS.includes(name));
+    tagCloud.replaceChildren(...['', ...PRIMARY_TAGS].map(buttonFor));
     extraTags.replaceChildren(...extra.map(buttonFor));
     moreTags.hidden = !extra.length;
     if (extra.includes(currentTag)) toggleExtras(true);
@@ -181,7 +183,7 @@ async function loadPosts(reset = true) {
     try {
         const query = new URLSearchParams({ page: String(nextPage), pageSize: String(PAGE_SIZE) });
         if (currentQuery) query.set('q', currentQuery);
-        if (currentTag) query.set('tag', currentTag);
+        if (currentTag) query.set(filterKey, currentTag);
         const response = await fetch(`${API_BASE}/blog/list?${query}`, {
             credentials: 'include',
             headers: authHeaders(),
@@ -251,6 +253,8 @@ document.querySelector('.browse').addEventListener('click', event => {
     const button = event.target.closest('[data-tag]');
     if (!button) return;
     currentTag = button.dataset.tag;
+    // Category-only entries have no matching tag. Keep the same filter across pages.
+    filterKey = categories.has(currentTag) && !tags.has(currentTag) ? 'category' : 'tag';
     if (tagCloud.contains(button)) toggleExtras(false);
     renderTags();
     runSearch();
