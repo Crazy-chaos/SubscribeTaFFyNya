@@ -37,6 +37,10 @@
         });
     };
 
+    document.addEventListener('siteversionswitch', function (event) {
+        if (state.activeId) event.detail.searchParams.set('conv', state.activeId);
+    });
+
     var state = {
         me: null,
         isAdmin: false,
@@ -2426,7 +2430,9 @@
         wireAdmin();
 
         renderMessages();
-        await Promise.all([loadLoginUser(), refreshChat()]);
+        await loadLoginUser();
+        lastSeenToken = localStorage.getItem('token');
+        await refreshChat();
         renderHeader();
         renderComposer();
 

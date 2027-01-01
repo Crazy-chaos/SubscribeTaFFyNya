@@ -17,7 +17,8 @@
     <meta property="og:url" content="https://www.crazychaos.top/">
     <meta property="og:image" content="https://www.crazychaos.top/my/my.jpg">
     <title>你关注塔菲了嘛？！</title>
-    <script src="/assets/home-version.js" data-version="modern"></script>
+    <script src="/assets/site-version.js" data-page="home" data-version="modern"></script>
+    <script src="/assets/site-session.js"></script>
 
     <link rel="icon" href="/my/my.jpg" type="image/jpeg">
     <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
@@ -392,13 +393,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;
@@ -494,6 +490,10 @@
                 }
 
                 await loadLoginUser();
+                if (clientLogin && currentUser && data?.token) {
+                    location.replace('/chat/app-login.html');
+                    return;
+                }
                 loginForm.reset();
                 window.turnstile?.reset();
                 setLoginStatus('success');
@@ -546,7 +546,10 @@
         document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
         quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-        loadLoginUser();
+        const clientLogin = new URLSearchParams(location.search).get('clientLogin') === '1';
+        loadLoginUser().then(() => {
+            if (clientLogin && !root.dataset.switching) loginBtn.click();
+        });
 
         // ==========================================
         // 个人简介卡片与自定义逻辑

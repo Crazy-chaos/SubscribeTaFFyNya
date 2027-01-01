@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, follow">
-    <script src="/chat/version-switch.js" data-version="legacy"></script>
+    <script src="/assets/site-version.js" data-page="chat" data-version="legacy"></script>
+    <script src="/assets/site-session.js"></script>
     <meta name="theme-color" content="#ffb6cf">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3373,13 +3374,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;
@@ -3522,7 +3518,7 @@
         document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
         quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-        loadLoginUser();
+        const chatSessionReady = loadLoginUser();
 
         // ==========================================
         // 个人简介卡片与自定义逻辑
@@ -3774,6 +3770,7 @@
    ========================================================================= */
 (function () {
     'use strict';
+    if (document.documentElement.dataset.switching) return;
 
     /* 后端跑在 cloud-mail 的 Cloudflare Worker 里（D1 + KV + R2）。
        浏览器直接访问时不注入配置，走下面的线上地址；
@@ -3805,6 +3802,10 @@
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
     };
+
+    document.addEventListener('siteversionswitch', function (event) {
+        if (state.activeId) event.detail.searchParams.set('conv', state.activeId);
+    });
 
     var state = {
         me: null,
@@ -5024,6 +5025,11 @@
             state.me = null;
             state.isAdmin = false;
             var st = e.status || 0;
+            if (!token && (st === 401 || e.code === 401)) {
+                $('chatMeName').textContent = '游客';
+                $('chatMeSub').textContent = '仅可浏览公开群聊';
+                return;
+            }
             var why = st === 401 ? '登录已失效（HTTP 401）'
                 : st === 503 ? '校验服务暂时不可用（HTTP 503）'
                     : st ? ('校验失败（HTTP ' + st + '）') : '网络异常';
@@ -6007,7 +6013,7 @@
                 if (ev.target && ev.target.id === 'keyBtn') return;
                 if (ev.target && ev.target.id === 'notifyBtn') return;
                 if (ev.target && ev.target.id === 'chatMeAvatar') return;
-                if (!localStorage.getItem('token')) return openLogin('登录后即可发言');
+                if (!state.me && !localStorage.getItem('token')) return openLogin('登录后即可发言');
                 syncAuthIfChanged(true);
             });
         }
@@ -6100,6 +6106,8 @@
 
     /* ------------------------------------------------------------ 启动 */
     async function boot() {
+        await chatSessionReady;
+        lastSeenToken = localStorage.getItem('token');
         wrapProfileRenderer();
         wireBase();
         wireCreateGroup();

@@ -270,4 +270,4 @@ document.querySelector('.reset-search').addEventListener('click', () => {
 loadMoreButton.addEventListener('click', () => loadPosts(!loaded));
 results.hidden = Boolean(new URLSearchParams(location.search).get('post'));
 renderTags();
-loadPosts();
+blogSessionReady.then(() => loadPosts());

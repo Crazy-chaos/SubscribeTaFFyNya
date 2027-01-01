@@ -10,7 +10,8 @@
     <meta name="robots" content="noindex">
     <meta name="description" content="CrazyChaos 旧版页面模板">
     <title>旧版页面模板 · CrazyChaos</title>
-    <script src="./version-switch.js" data-version="legacy"></script>
+    <script src="/assets/site-version.js" data-page="template" data-version="legacy"></script>
+    <script src="/assets/site-session.js"></script>
 
     <!-- 网页标签页的头像 (Favicon) -->
     <link rel="icon" href="../123/emoji_23.avif" type="image/avif">
@@ -1346,13 +1347,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;

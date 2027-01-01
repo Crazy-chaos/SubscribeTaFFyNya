@@ -10,7 +10,8 @@
     <meta name="description" content="预览 CrazyChaos 的页面外观、个人简介和邮箱登录。">
     <meta name="robots" content="noindex">
     <title>新页面模板 · CrazyChaos</title>
-    <script src="./version-switch.js" data-version="modern"></script>
+    <script src="/assets/site-version.js" data-page="template" data-version="modern"></script>
+    <script src="/assets/site-session.js"></script>
 
     <link rel="icon" href="/my/my.jpg" type="image/jpeg">
     <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
@@ -393,13 +394,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;

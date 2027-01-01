@@ -10,7 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="关注塔菲喵">
     <title>你关注塔菲了嘛？！ · 旧版</title>
     <meta name="robots" content="noindex">
-    <script src="/assets/home-version.js" data-version="legacy"></script>
+    <script src="/assets/site-version.js" data-page="home" data-version="legacy"></script>
+    <script src="/assets/site-session.js"></script>
 
     <!-- 网页标签页的头像 (Favicon) -->
     <link rel="icon" href="123/emoji_23.avif" type="image/avif">
@@ -1496,13 +1497,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;
@@ -1589,6 +1585,10 @@
                 }
 
                 await loadLoginUser();
+                if (clientLogin && currentUser && data?.token) {
+                    location.replace('/chat/app-login.html');
+                    return;
+                }
                 loginForm.reset();
                 window.turnstile?.reset();
                 setLoginStatus('success');
@@ -1639,7 +1639,10 @@
         document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
         quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-        loadLoginUser();
+        const clientLogin = new URLSearchParams(location.search).get('clientLogin') === '1';
+        loadLoginUser().then(() => {
+            if (clientLogin && !document.documentElement.dataset.switching) loginBtn.click();
+        });
 
         // ==========================================
         // 1. 烟花表情包效果、点击消失及粒子爆炸交互

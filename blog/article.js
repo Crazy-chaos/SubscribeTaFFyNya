@@ -441,4 +441,6 @@ window.addEventListener('popstate', () => {
     else returnToList(false);
 });
 const initialSlug = new URLSearchParams(location.search).get('post');
-if (initialSlug) openPost(initialSlug, false);
+if (initialSlug) blogSessionReady.then(() => {
+    if (new URLSearchParams(location.search).get('post') === initialSlug && !activePostSlug) openPost(initialSlug, false);
+});

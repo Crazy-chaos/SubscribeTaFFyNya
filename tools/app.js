@@ -459,13 +459,8 @@ async function logoutCurrentUser(messageTarget = profileMsg) {
 document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
 quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-async function loadLoginUser() {
-    try {
-        const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-        renderUser(user);
-    } catch (error) {
-        renderUser(null);
-    }
+function loadLoginUser() {
+    return window.siteSession.load(API_BASE, renderUser, () => currentUser);
 }
 
 function hasPermission(key) {

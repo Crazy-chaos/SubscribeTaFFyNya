@@ -10,7 +10,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="使用本站账号授权登录 CrazyChaos 桌面或手机客户端。">
     <title>授权登录到客户端 · CrazyChaos</title>
-    <script src="/chat/version-switch.js" data-version="modern" data-client></script>
+    <script src="/assets/site-version.js" data-page="client" data-version="modern"></script>
+    <script src="/assets/site-session.js"></script>
     <link rel="icon" href="/my/my.jpg" type="image/jpeg">
     <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
     <link rel="apple-touch-icon" href="/my/my.jpg">
@@ -66,8 +67,8 @@
     </main>
 
     <script>
-        (function () {
-            if (root.dataset.switching) return;
+        (async function () {
+            if (document.documentElement.dataset.switching) return;
             var dot = document.getElementById('dot');
             var stateText = document.getElementById('stateText');
             var grantBtn = document.getElementById('grantBtn');
@@ -75,14 +76,28 @@
             var manualBox = document.getElementById('manualBox');
             var tokenBox = document.getElementById('tokenBox');
 
+            // A shared HttpOnly login is valid on the site, but cannot be exported to the app.
+            window.addEventListener('storage', function (event) {
+                if (event.key === 'token') location.reload();
+            });
+            var user;
             var token = '';
-            try { token = localStorage.getItem('token') || ''; } catch (e) { token = ''; }
+            try {
+                user = await window.siteSession.read('https://mail.crazychaos.top/api');
+                if (user) token = localStorage.getItem('token') || '';
+            } catch {
+                stateText.textContent = '暂时无法确认登录状态，请重试';
+                loginBtn.textContent = '重试';
+                loginBtn.style.display = 'block';
+                loginBtn.onclick = function () { location.reload(); };
+                return;
+            }
 
             if (!token) {
                 dot.className = 'dot off';
-                stateText.textContent = '请先在浏览器中登录';
+                stateText.textContent = user ? '已通过邮箱登录。授权客户端前，请在主站再次登录。' : '请先在主站登录';
                 loginBtn.style.display = 'block';
-                loginBtn.onclick = function () { location.href = '/'; };
+                loginBtn.onclick = function () { location.href = '/?clientLogin=1'; };
                 return;
             }
 

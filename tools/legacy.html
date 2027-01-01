@@ -10,7 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="小工具">
     <title>小工具资源中心</title>
     <meta name="robots" content="noindex">
-    <script src="version-switch.js" data-version="legacy"></script>
+    <script src="/assets/site-version.js" data-page="tools" data-version="legacy"></script>
+    <script src="/assets/site-session.js"></script>
     <link rel="icon" href="../123/emoji_23.avif" type="image/avif">
     <link rel="apple-touch-icon" href="../123/emoji_23.avif">
     <link rel="manifest" href="../manifest.webmanifest">
@@ -2706,13 +2707,8 @@
         document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
         quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         function renderUser(user) {
@@ -3847,12 +3843,7 @@
                 }
             });
 
-        apiFetch('/my/loginUserInfo', { method: 'GET' })
-            .then(renderUser)
-            .catch(() => renderUser(null))
-            .finally(() => {
-                checkRoute();
-            });
+        loadLoginUser().then(() => checkRoute());
 
     </script>
 </body>

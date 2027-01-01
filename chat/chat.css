@@ -405,6 +405,7 @@
     .avatar-grid { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
 }
 @media (max-width: 23rem) {
+    .chat-toolbar { flex-wrap: wrap; }
     .chat-toolbar #versionSwitch svg { display: none; }
     .chat-toolbar h1 { font-size: var(--text-body); }
     .chat-toolbar #versionSwitch { padding-inline: 6px; }

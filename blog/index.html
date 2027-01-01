@@ -17,7 +17,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="博客">
     <title>博客 · CrazyChaos</title>
-    <script src="version-switch.js" data-version="modern"></script>
+    <script src="/assets/site-version.js" data-page="blog" data-version="modern"></script>
+    <script src="/assets/site-session.js"></script>
 
     <link rel="icon" href="/my/my.jpg" type="image/jpeg">
     <link rel="icon" href="/123/emoji_23.avif" type="image/avif">
@@ -611,13 +612,8 @@
             return data.data;
         }
 
-        async function loadLoginUser() {
-            try {
-                const user = await apiFetch('/my/loginUserInfo', { method: 'GET' });
-                renderUser(user);
-            } catch (error) {
-                renderUser(null);
-            }
+        function loadLoginUser() {
+            return window.siteSession.load(API_BASE, renderUser, () => currentUser);
         }
 
         let turnstileWidgetId = null;
@@ -765,7 +761,7 @@
         document.getElementById('logoutBtn').addEventListener('click', () => logoutCurrentUser(profileMsg));
         quickLogoutBtn.addEventListener('click', () => logoutCurrentUser(profileMsg));
 
-        loadLoginUser();
+        const blogSessionReady = loadLoginUser();
 
         // ==========================================
         // 个人简介卡片与自定义逻辑
@@ -941,9 +937,9 @@
                 }
             });
     </script>
-    <script src="list.js?v=286018a5"></script>
+    <script src="list.js?v=11"></script>
     <script src="/assets/page-meta.js?v=9" defer></script>
-    <script src="article.js?v=9" defer></script>
+    <script src="article.js?v=11" defer></script>
     <script src="manager.js?v=8" defer></script>
 </body>
 </html>
